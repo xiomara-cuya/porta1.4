@@ -1,0 +1,3115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xiomara Cuya — Diseño y Desarrollo de Software | Lima, Perú</title>
+
+    <!-- Google Fonts: Syne, Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6.5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-obsidian: #090B10;
+            --bg-panel: #121622;
+            --bg-panel-alt: #171D2D;
+            --border-dark: #252C40;
+            --text-bone: #F4F6FB;
+            --text-muted-cyber: #94A3B8;
+            --accent-primary: #00F5A0;
+            --accent-cyan: #00D9F5;
+            --accent-purple: #8B5CF6;
+            --accent-pink: #FF2A85;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: var(--text-bone);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            background-image:
+                linear-gradient(to right, rgba(37, 44, 64, 0.3) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 44, 64, 0.3) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        h1, h2, h3, .font-syne {
+            font-family: 'Syne', 'Space Grotesk', sans-serif;
+        }
+
+        .font-space {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Scroll Progress Bar */
+        #scrollProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-cyan), var(--accent-purple));
+            z-index: 9999;
+            transition: width 0.08s linear;
+        }
+
+        /* Matrix Rain Overlay Canvas */
+        #matrixOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9990;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        #matrixOverlay.active {
+            opacity: 0.85;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-obsidian);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        #preloader.hidden-loader {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-box {
+            border: 3px solid var(--accent-primary);
+            background: var(--bg-panel);
+            padding: 1.5rem 2.25rem;
+            box-shadow: 6px 6px 0px var(--accent-cyan);
+        }
+
+        /* Custom Cursor Halo (Desktop) */
+        .cursor-ring {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--accent-primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+            mix-blend-mode: screen;
+        }
+
+        .cursor-ring.hovered {
+            width: 50px;
+            height: 50px;
+            border-color: var(--accent-cyan);
+            background: rgba(0, 245, 160, 0.14);
+        }
+
+        @media (hover: none), (pointer: coarse) {
+            .cursor-ring {
+                display: none !important;
+            }
+        }
+
+        /* Neo-Brutalist Nocturnal Cards & Buttons */
+        .cyber-card {
+            background-color: var(--bg-panel);
+            border: 3px solid var(--border-dark);
+            border-radius: 14px;
+            box-shadow: 6px 6px 0px #000000;
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cyber-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--accent-primary);
+            box-shadow: 8px 8px 0px var(--accent-primary);
+        }
+
+        .cyber-card-primary {
+            background-color: var(--bg-panel);
+            border: 3px solid var(--accent-primary);
+            border-radius: 14px;
+            box-shadow: 6px 6px 0px var(--accent-primary);
+        }
+
+        .cyber-card-cyan {
+            background-color: var(--bg-panel);
+            border: 3px solid var(--accent-cyan);
+            border-radius: 14px;
+            box-shadow: 6px 6px 0px var(--accent-cyan);
+        }
+
+        .cyber-card-purple {
+            background-color: var(--bg-panel);
+            border: 3px solid var(--accent-purple);
+            border-radius: 14px;
+            box-shadow: 6px 6px 0px var(--accent-purple);
+        }
+
+        .btn-neo-primary {
+            background-color: var(--accent-primary);
+            color: #090B10;
+            border: 3px solid #000000;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            box-shadow: 5px 5px 0px #000000;
+            transition: all 0.16s ease;
+        }
+
+        .btn-neo-primary:hover {
+            filter: brightness(1.08);
+            color: #090B10;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        .btn-neo-dark {
+            background-color: var(--bg-panel-alt);
+            color: var(--text-bone);
+            border: 3px solid var(--text-bone);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            box-shadow: 5px 5px 0px var(--accent-purple);
+            transition: all 0.16s ease;
+        }
+
+        .btn-neo-dark:hover {
+            background-color: var(--accent-purple);
+            color: #ffffff;
+            border-color: #ffffff;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--accent-primary);
+        }
+
+        .btn-neo-outline {
+            background-color: var(--bg-panel);
+            color: var(--accent-primary);
+            border: 2px solid var(--accent-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.16s ease;
+        }
+
+        .btn-neo-outline:hover {
+            background-color: var(--accent-primary);
+            color: #090B10;
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #000000;
+        }
+
+        /* Navbar */
+        .cyber-navbar {
+            background-color: rgba(9, 11, 16, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 3px solid var(--border-dark);
+        }
+
+        .brand-monogram {
+            background: var(--accent-primary);
+            color: #090B10;
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px var(--accent-cyan);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+
+        .navbar-brand:hover .brand-monogram {
+            transform: rotate(-8deg) scale(1.08);
+            box-shadow: 6px 6px 0px var(--accent-purple);
+        }
+
+        .nav-link-cyber {
+            color: var(--text-muted-cyber) !important;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.18s ease;
+        }
+
+        .nav-link-cyber:hover {
+            color: var(--accent-primary) !important;
+        }
+
+        /* Neon Accent Swatches in Navbar */
+        .accent-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #000000;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .accent-dot:hover, .accent-dot.active {
+            transform: scale(1.22);
+            box-shadow: 0 0 0 2px #ffffff;
+        }
+
+        /* Tilted Sticker Badge */
+        .sticker-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--accent-purple);
+            color: #ffffff;
+            border: 3px solid #000000;
+            padding: 0.45rem 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            transform: rotate(-1.5deg);
+            box-shadow: 5px 5px 0px var(--accent-primary);
+        }
+
+        .neon-underline {
+            position: relative;
+            display: inline-block;
+            color: var(--accent-primary);
+        }
+
+        .neon-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 3px;
+            width: 100%;
+            height: 9px;
+            background: rgba(0, 217, 245, 0.3);
+            z-index: -1;
+            transform: skewX(-12deg);
+        }
+
+        /* Crossed Dual Marquee Ribbons */
+        .marquee-wrapper {
+            position: relative;
+            overflow: hidden;
+            padding: 2rem 0;
+            margin: 0.5rem 0 2.5rem 0;
+        }
+
+        .marquee-strip {
+            display: flex;
+            width: max-content;
+            animation: marqueeAnim 25s linear infinite;
+        }
+
+        .marquee-strip-reverse {
+            display: flex;
+            width: max-content;
+            animation: marqueeAnimRev 27s linear infinite;
+        }
+
+        .ribbon-1 {
+            background-color: var(--accent-primary);
+            color: #090B10;
+            border-top: 3px solid #000000;
+            border-bottom: 3px solid #000000;
+            padding: 0.65rem 0;
+            transform: rotate(-1.4deg) scale(1.03);
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 0.98rem;
+            letter-spacing: 0.04em;
+        }
+
+        .ribbon-2 {
+            background-color: var(--bg-panel-alt);
+            color: var(--accent-cyan);
+            border-top: 3px solid var(--accent-cyan);
+            border-bottom: 3px solid var(--accent-cyan);
+            padding: 0.58rem 0;
+            transform: rotate(1.2deg) scale(1.03);
+            margin-top: -5px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+
+        @keyframes marqueeAnim {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes marqueeAnimRev {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Interactive Console XIOMARA_CUYA_DEV.EXE */
+        .console-window {
+            background-color: #0B0F19;
+            border: 3px solid var(--accent-primary);
+            border-radius: 16px;
+            box-shadow: 8px 8px 0px var(--accent-purple);
+            overflow: hidden;
+        }
+
+        .console-header {
+            background-color: #171D2D;
+            border-bottom: 3px solid var(--border-dark);
+            padding: 0.7rem 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .console-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1.5px solid #000000;
+        }
+
+        .mode-btn {
+            background: var(--bg-obsidian);
+            color: var(--text-muted-cyber);
+            border: 2px solid var(--border-dark);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.28rem 0.55rem;
+            border-radius: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .mode-btn.active, .mode-btn:hover {
+            background: var(--accent-primary);
+            color: #090B10;
+            border-color: #000000;
+        }
+
+        #heroCanvasContainer {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            background: radial-gradient(circle at center, #141B2D 0%, #090B10 100%);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* 3D Tilt Pillar Cards */
+        .tilt-card {
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        /* Section Tag */
+        .section-tag {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            display: inline-block;
+            background: rgba(0, 245, 160, 0.08);
+            border: 2px solid var(--accent-primary);
+            padding: 0.28rem 0.75rem;
+            border-radius: 6px;
+        }
+
+        /* Progress Bars */
+        .cyber-progress {
+            height: 12px;
+            background-color: var(--bg-obsidian);
+            border: 2px solid #000000;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .cyber-progress-bar {
+            height: 100%;
+            transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Sandbox Tabs */
+        .sandbox-tab {
+            background-color: var(--bg-panel);
+            color: var(--text-bone);
+            border: 3px solid var(--border-dark);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            padding: 0.6rem 1.05rem;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.16s ease;
+        }
+
+        .sandbox-tab.active, .sandbox-tab:hover {
+            background-color: var(--accent-primary);
+            color: #090B10;
+            border-color: #000000;
+            box-shadow: 4px 4px 0px var(--accent-cyan);
+        }
+
+        /* Form Inputs */
+        .cyber-input, .cyber-select {
+            background-color: var(--bg-obsidian) !important;
+            color: var(--text-bone) !important;
+            border: 2px solid var(--border-dark) !important;
+            border-radius: 10px !important;
+            padding: 0.7rem 0.95rem !important;
+            font-size: 0.92rem;
+        }
+
+        .cyber-input:focus, .cyber-select:focus {
+            border-color: var(--accent-primary) !important;
+            box-shadow: 4px 4px 0px rgba(0, 245, 160, 0.25) !important;
+            outline: none;
+        }
+
+        .cyber-input::placeholder {
+            color: #64748B;
+        }
+
+        /* Filter Pills */
+        .filter-pill {
+            background-color: var(--bg-panel);
+            color: var(--text-bone);
+            border: 2px solid var(--border-dark);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.45rem 0.95rem;
+            border-radius: 8px;
+            box-shadow: 3px 3px 0px #000000;
+            transition: all 0.16s ease;
+        }
+
+        .filter-pill.active, .filter-pill:hover {
+            background-color: var(--accent-primary);
+            color: #090B10;
+            border-color: #000000;
+            box-shadow: 3px 3px 0px var(--accent-cyan);
+        }
+
+        /* Project Artwork */
+        .project-art {
+            height: 185px;
+            border-bottom: 3px solid var(--border-dark);
+            position: relative;
+            overflow: hidden;
+            background: #090B10;
+        }
+
+        .project-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .cyber-card:hover .project-art img {
+            transform: scale(1.06);
+        }
+
+        /* Floating Terminal Drawer */
+        .terminal-fab {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 9985;
+            background: var(--bg-panel-alt);
+            color: var(--accent-primary);
+            border: 3px solid var(--accent-primary);
+            box-shadow: 5px 5px 0px #000000;
+            padding: 0.65rem 1rem;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .terminal-fab:hover {
+            background: var(--accent-primary);
+            color: #090B10;
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px var(--accent-cyan);
+        }
+
+        .floating-terminal {
+            position: fixed;
+            bottom: 84px;
+            left: 24px;
+            width: min(460px, calc(100vw - 48px));
+            background: #090B10;
+            border: 3px solid var(--accent-primary);
+            border-radius: 14px;
+            box-shadow: 10px 10px 0px var(--accent-purple);
+            z-index: 9988;
+            display: none;
+            overflow: hidden;
+        }
+
+        .floating-terminal.open {
+            display: block;
+            animation: popIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .terminal-output {
+            height: 230px;
+            overflow-y: auto;
+            padding: 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            line-height: 1.55;
+            color: #E2E8F0;
+        }
+
+        /* Modal Cyber Styling */
+        .cyber-modal .modal-content {
+            background-color: var(--bg-panel);
+            color: var(--text-bone);
+            border: 3px solid var(--accent-primary);
+            border-radius: 16px;
+            box-shadow: 10px 10px 0px var(--accent-purple);
+        }
+
+        .cyber-modal .modal-header, .cyber-modal .modal-footer {
+            border-color: var(--border-dark);
+        }
+
+        .cyber-modal .btn-close {
+            filter: invert(1);
+        }
+
+        /* Toast Notification */
+        .cyber-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9995;
+            background-color: var(--bg-panel-alt);
+            color: var(--text-bone);
+            border: 3px solid var(--accent-primary);
+            box-shadow: 6px 6px 0px var(--accent-cyan);
+            padding: 0.85rem 1.2rem;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            transform: translateY(150%);
+            opacity: 0;
+            transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .cyber-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Star Selector */
+        .star-btn {
+            background: transparent;
+            border: none;
+            color: #475569;
+            font-size: 1.35rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+
+        .star-btn.active, .star-btn:hover {
+            color: #FACC15;
+            transform: scale(1.18);
+        }
+
+        /* SQL Preview Table */
+        .cyber-table {
+            color: var(--text-bone);
+            border-color: var(--border-dark);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+        }
+
+        .cyber-table th {
+            background: #171D2D !important;
+            color: var(--accent-primary) !important;
+            border-color: var(--border-dark) !important;
+        }
+
+        .cyber-table td {
+            background: #090B10 !important;
+            color: var(--text-bone) !important;
+            border-color: var(--border-dark) !important;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #cvPrintableArea, #cvPrintableArea * {
+                visibility: visible;
+                color: #111111 !important;
+                background: #ffffff !important;
+            }
+            #cvPrintableArea {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scrollProgress"></div>
+
+    <!-- Matrix Rain Overlay (Triggered via Terminal 'matrix') -->
+    <canvas id="matrixOverlay"></canvas>
+
+    <!-- Custom Magnetic Cursor -->
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-box text-center">
+            <div class="font-mono-code fw-bold fs-4 text-white mb-2">
+                <span style="color: var(--accent-primary);">XC.DEV</span> // LIMA
+            </div>
+            <div class="font-mono-code small" style="color: var(--accent-cyan);">
+                CARGANDO ENTORNO INTERACTIVO 2DO CICLO...
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR STICKY -->
+    <nav class="navbar navbar-expand-xl sticky-top cyber-navbar py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#hero" onclick="playSfx('click')">
+                <span class="px-2 py-1 fw-bold font-mono-code brand-monogram">XC</span>
+                <span class="font-syne fw-bold text-white fs-5">Xiomara Cuya</span>
+            </a>
+
+            <button class="navbar-toggler border-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" style="border-color: var(--accent-primary); color: var(--accent-primary);">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="desktopNav">
+                <ul class="navbar-nav mx-auto gap-xl-3">
+                    <li class="nav-item"><a class="nav-link nav-link-cyber" href="#sobre-mi" onclick="playSfx('click')">Sobre Mí</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cyber" href="#especialidades" onclick="playSfx('click')">Pilares</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cyber" href="#proyectos" onclick="playSfx('click')">Proyectos</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cyber" href="#taller" onclick="playSfx('click')">Taller 2do Ciclo</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cyber" href="#comunidad" onclick="playSfx('click')">Comunidad</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cyber" href="#contacto" onclick="playSfx('click')">Contacto</a></li>
+                </ul>
+
+                <!-- Interactive Controls in Navbar -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <!-- 4 Neon Accent Swatches -->
+                    <div class="d-flex align-items-center gap-1 px-2 py-1 rounded-3" style="background: var(--bg-panel); border: 2px solid var(--border-dark);" title="Cambiar Acento Neón">
+                        <button type="button" class="accent-dot active" style="background:#00F5A0;" onclick="setNeonTheme('#00F5A0', '#00D9F5', this)" aria-label="Menta"></button>
+                        <button type="button" class="accent-dot" style="background:#00D9F5;" onclick="setNeonTheme('#00D9F5', '#8B5CF6', this)" aria-label="Cian"></button>
+                        <button type="button" class="accent-dot" style="background:#8B5CF6;" onclick="setNeonTheme('#8B5CF6', '#00F5A0', this)" aria-label="Violeta"></button>
+                        <button type="button" class="accent-dot" style="background:#FF2A85;" onclick="setNeonTheme('#FF2A85', '#00D9F5', this)" aria-label="Rosa"></button>
+                    </div>
+
+                    <!-- SFX Toggle -->
+                    <button id="sfxToggleBtn" class="btn btn-sm btn-neo-outline px-2 py-2" onclick="toggleSfx()" title="Activar/Desactivar Sonidos Web Audio">
+                        <i class="fa-solid fa-volume-high"></i> SFX ON
+                    </button>
+
+                    <!-- Terminal Toggle -->
+                    <button class="btn btn-sm btn-neo-outline px-2 py-2" onclick="toggleTerminal()" title="Abrir Terminal Interactiva (Ctrl+K)">
+                        &gt;_ CMD
+                    </button>
+
+                    <!-- CV Modal -->
+                    <button class="btn btn-sm btn-neo-outline px-3 py-2" data-bs-toggle="modal" data-bs-target="#cvModal" onclick="playSfx('click')">
+                        <i class="fa-solid fa-file-lines me-1"></i> CV
+                    </button>
+
+                    <!-- Admin DB Modal -->
+                    <button class="btn btn-sm btn-neo-dark px-3 py-2" data-bs-toggle="modal" data-bs-target="#adminModal" onclick="playSfx('click')">
+                        <i class="fa-solid fa-database me-1" style="color: var(--accent-primary);"></i> Admin DB
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE OFFCANVAS -->
+    <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="mobileNav" style="background-color: var(--bg-panel) !important; border-left: 3px solid var(--accent-primary);">
+        <div class="offcanvas-header border-bottom" style="border-color: var(--border-dark) !important;">
+            <h5 class="offcanvas-title font-syne fw-bold" style="color: var(--accent-primary);">XC.DEV // LIMA</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <div>
+                <div class="d-flex align-items-center justify-content-between mb-4 p-2 rounded-3" style="background: #090B10; border: 2px solid var(--border-dark);">
+                    <span class="font-mono-code small">Acento Neón:</span>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="accent-dot active" style="background:#00F5A0;" onclick="setNeonTheme('#00F5A0', '#00D9F5', this)"></button>
+                        <button type="button" class="accent-dot" style="background:#00D9F5;" onclick="setNeonTheme('#00D9F5', '#8B5CF6', this)"></button>
+                        <button type="button" class="accent-dot" style="background:#8B5CF6;" onclick="setNeonTheme('#8B5CF6', '#00F5A0', this)"></button>
+                        <button type="button" class="accent-dot" style="background:#FF2A85;" onclick="setNeonTheme('#FF2A85', '#00D9F5', this)"></button>
+                    </div>
+                </div>
+                <ul class="navbar-nav gap-3 fs-5">
+                    <li class="nav-item"><a class="nav-link nav-link-cyber" href="#sobre-mi" data-bs-dismiss="offcanvas">01 // Sobre Mí</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cyber" href="#especialidades" data-bs-dismiss="offcanvas">02 // Pilares de Carrera</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cyber" href="#proyectos" data-bs-dismiss="offcanvas">03 // Proyectos</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cyber" href="#taller" data-bs-dismiss="offcanvas">04 // Taller 2do Ciclo</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cyber" href="#comunidad" data-bs-dismiss="offcanvas">05 // Comunidad</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cyber" href="#contacto" data-bs-dismiss="offcanvas">06 // Contacto</a></li>
+                </ul>
+            </div>
+            <div class="d-grid gap-2 pt-4 border-top" style="border-color: var(--border-dark) !important;">
+                <button class="btn btn-neo-outline py-2" data-bs-dismiss="offcanvas" onclick="toggleTerminal()">
+                    &gt;_ ABRIR TERMINAL SHELL
+                </button>
+                <button class="btn btn-neo-primary py-2" data-bs-dismiss="offcanvas" data-bs-toggle="modal" data-bs-target="#cvModal">
+                    <i class="fa-solid fa-download me-2"></i>VER / DESCARGAR CV
+                </button>
+                <button class="btn btn-neo-dark py-2" data-bs-dismiss="offcanvas" data-bs-toggle="modal" data-bs-target="#adminModal">
+                    <i class="fa-solid fa-database me-2"></i>ADMIN DB
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="py-5">
+        <div class="container py-lg-3">
+            <div class="row align-items-center g-5">
+                <!-- Left Column -->
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="mb-4">
+                        <span class="sticker-badge">
+                            <i class="fa-solid fa-bolt" style="color: var(--accent-primary);"></i>
+                            2DO CICLO • DISEÑO Y DESARROLLO DE SOFTWARE • LIMA, PERÚ
+                        </span>
+                    </div>
+
+                    <h1 class="display-4 fw-extrabold mb-3 lh-1" style="letter-spacing: -0.02em;">
+                        Soy <span class="neon-underline">Xiomara Cuya</span>, creadora de software &amp; UI.
+                    </h1>
+
+                    <div class="font-mono-code fs-4 fw-bold mb-4" style="color: var(--accent-cyan); min-height: 2.2rem;">
+                        &gt; <span id="typewriterText"></span><span>_</span>
+                    </div>
+
+                    <p class="lead mb-4" style="color: var(--text-muted-cyber);">
+                        Estudiante de <strong class="text-white">2do ciclo de Diseño y Desarrollo de Software</strong> en Lima, Perú. Construyo aplicaciones web dinámicas, interfaces con identidad visual marcada y bases de datos estructuradas.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3 pt-1">
+                        <a href="#proyectos" class="btn btn-neo-primary px-4 py-3" onclick="playSfx('click')">
+                            <i class="fa-solid fa-rocket me-2"></i>EXPLORAR PROYECTOS
+                        </a>
+                        <button class="btn btn-neo-dark px-4 py-3" onclick="toggleTerminal()">
+                            <i class="fa-solid fa-terminal me-2"></i>TERMINAL (&gt;_ CMD)
+                        </button>
+                        <button class="btn btn-neo-outline px-4 py-3" data-bs-toggle="modal" data-bs-target="#cvModal" onclick="playSfx('click')">
+                            <i class="fa-solid fa-file-arrow-down me-2"></i>CV
+                        </button>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-3 mt-4 pt-2 font-mono-code small" style="color: var(--text-muted-cyber);">
+                        <span><i class="fa-solid fa-location-dot me-1" style="color: var(--accent-primary);"></i> Lima, Perú</span>
+                        <span>•</span>
+                        <span id="dbStatusBadge"><i class="fa-solid fa-database me-1" style="color: var(--accent-cyan);"></i> DB Persistente Activa</span>
+                        <span>•</span>
+                        <span>Atajo: <kbd style="background:#171D2D; border:1px solid var(--accent-primary); color:var(--accent-primary);">Ctrl+K</kbd></span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Console XIOMARA_CUYA_DEV.EXE -->
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="console-window">
+                        <div class="console-header">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="console-dot" style="background: #FF5F56;"></span>
+                                <span class="console-dot" style="background: #FFBD2E;"></span>
+                                <span class="console-dot" style="background: #27C93F;"></span>
+                                <span class="font-mono-code small fw-bold ms-1 text-white">XIOMARA_CUYA_DEV.EXE</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-1">
+                                <button class="mode-btn active" data-mode="game" onclick="setConsoleMode('game')">PIXEL GAME</button>
+                                <button class="mode-btn" data-mode="neural" onclick="setConsoleMode('neural')">RED NEURONAL UI</button>
+                                <button class="mode-btn" data-mode="sql" onclick="setConsoleMode('sql')">NODOS SQL</button>
+                            </div>
+                        </div>
+
+                        <div id="heroCanvasContainer">
+                            <canvas id="heroCanvas"></canvas>
+                        </div>
+
+                        <div class="px-3 py-2 d-flex flex-wrap justify-content-between align-items-center gap-2 font-mono-code" style="background: #121622; border-top: 2px solid var(--border-dark); font-size: 0.74rem;">
+                            <span id="consoleHint" style="color: var(--accent-primary);">
+                                <i class="fa-solid fa-gamepad me-1"></i> Clic / Espacio / ↑ para saltar bugs y atrapar gemas
+                            </span>
+                            <div class="d-flex align-items-center gap-2">
+                                <button id="resetGameBtn" class="btn btn-sm py-0 px-2 font-mono-code" style="background: var(--accent-pink); color:#fff; border:1.5px solid #000; font-size:0.7rem;" onclick="resetBugHunterGame()">
+                                    <i class="fa-solid fa-rotate-right"></i> REINICIAR
+                                </button>
+                                <span style="color: var(--accent-cyan);">RÉCORD: <strong id="highScoreLabel">0</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CROSSED DUAL MARQUEE RIBBONS -->
+    <div class="marquee-wrapper">
+        <div class="ribbon-1">
+            <div class="marquee-strip">
+                <span class="mx-4">XIOMARA CUYA • DISEÑO Y DESARROLLO DE SOFTWARE • 2DO CICLO • HTML5 &amp; BOOTSTRAP 5 • JAVASCRIPT ES6+ • BASES DE DATOS SQL • LIMA, PERÚ • UI/UX CREATIVO •</span>
+                <span class="mx-4">XIOMARA CUYA • DISEÑO Y DESARROLLO DE SOFTWARE • 2DO CICLO • HTML5 &amp; BOOTSTRAP 5 • JAVASCRIPT ES6+ • BASES DE DATOS SQL • LIMA, PERÚ • UI/UX CREATIVO •</span>
+            </div>
+        </div>
+        <div class="ribbon-2">
+            <div class="marquee-strip-reverse">
+                <span class="mx-4">// PROGRAMACIÓN ORIENTADA A OBJETOS // MODELADO ENTIDAD-RELACIÓN // INTERFACES NEO-BRUTALISTAS // WEB AUDIO API // CANVAS 2D // LIMA, PERÚ //</span>
+                <span class="mx-4">// PROGRAMACIÓN ORIENTADA A OBJETOS // MODELADO ENTIDAD-RELACIÓN // INTERFACES NEO-BRUTALISTAS // WEB AUDIO API // CANVAS 2D // LIMA, PERÚ //</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 01 // SOBRE MÍ -->
+    <section id="sobre-mi" class="py-5">
+        <div class="container">
+            <div class="mb-4" data-aos="fade-up">
+                <span class="section-tag mb-2">01 // SOBRE MÍ</span>
+                <h2 class="display-6 fw-bold mt-2">Ingeniería en formación con estética audaz</h2>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-7" data-aos="fade-up">
+                    <div class="cyber-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <div class="d-flex align-items-center justify-content-center fw-bold font-syne fs-3" style="width: 64px; height: 64px; background: var(--accent-purple); color: #fff; border: 3px solid #000000; border-radius: 12px; box-shadow: 5px 5px 0px var(--accent-primary);">
+                                    XC
+                                </div>
+                                <div>
+                                    <h3 class="h4 fw-bold mb-1">Xiomara Cuya</h3>
+                                    <p class="font-mono-code small mb-0" style="color: var(--accent-cyan);">
+                                        Diseño y Desarrollo de Software • 2do Ciclo • Lima, Perú
+                                    </p>
+                                </div>
+                            </div>
+
+                            <p class="mb-3" style="color: var(--text-bone); line-height: 1.75;">
+                                Soy estudiante de <strong style="color: var(--accent-primary);">2do ciclo de la carrera de Diseño y Desarrollo de Software</strong> en Lima, Perú. Disfruto unir la lógica de programación y modelado de datos con interfaces web llamativas, interactivas y veloces.
+                            </p>
+                            <p class="mb-4" style="color: var(--text-muted-cyber); line-height: 1.75;">
+                                En cada ciclo aplico mis conocimientos en <strong class="text-white">HTML5, CSS3, Bootstrap 5, JavaScript ES6+, Java POO, Figma y SQL</strong> para desarrollar proyectos prácticos reales con arquitectura limpia.
+                            </p>
+                        </div>
+
+                        <!-- 4 Animated Counters -->
+                        <div class="row g-3 pt-2" id="statsCountersRow">
+                            <div class="col-6 col-sm-3">
+                                <div class="p-3 text-center cyber-card-primary">
+                                    <div class="font-syne fw-extrabold fs-4" style="color: var(--accent-primary);">2do Ciclo</div>
+                                    <div class="font-mono-code small text-white">En Curso</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <div class="p-3 text-center cyber-card-cyan">
+                                    <div class="font-syne fw-extrabold fs-4" style="color: var(--accent-cyan);">+<span class="counter-num" data-target="14">0</span></div>
+                                    <div class="font-mono-code small text-white">Proyectos</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <div class="p-3 text-center cyber-card-purple">
+                                    <div class="font-syne fw-extrabold fs-4" style="color: #C4B5FD;"><span class="counter-num" data-target="100">0</span>%</div>
+                                    <div class="font-mono-code small text-white">Práctico</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <div class="p-3 text-center cyber-card">
+                                    <div class="font-syne fw-extrabold fs-4" style="color: var(--accent-pink);">Lima</div>
+                                    <div class="font-mono-code small text-white">Perú</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Profile Card -->
+                <div class="col-lg-5" data-aos="fade-up" data-aos-delay="100">
+                    <div class="cyber-card-cyan p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="font-mono-code small fw-bold px-2 py-1" style="background: var(--accent-cyan); color: #090B10; border: 2px solid #000; border-radius: 4px;">
+                                    XIOMARA_PROFILE.JSON
+                                </span>
+                                <span class="font-mono-code small" style="color: var(--accent-primary);">● ACTIVE_NODE</span>
+                            </div>
+
+                            <pre class="font-mono-code p-3 rounded-3 mb-3" style="background: #090B10; border: 2px solid var(--border-dark); color: #E2E8F0; font-size: 0.81rem; overflow-x: auto;"><code>{
+  "estudiante": "Xiomara Cuya",
+  "carrera": "Diseño y Desarrollo de Software",
+  "ciclo": "2do Ciclo",
+  "sede": "Lima, Perú",
+  "stack_principal": [
+    "HTML5 / CSS3 / Bootstrap 5.3",
+    "JavaScript ES6+ &amp; Canvas 2D",
+    "Java POO &amp; Estructuras",
+    "SQL Server / MySQL / Firestore"
+  ],
+  "disponibilidad": "Proyectos &amp; Prácticas"
+}</code></pre>
+                        </div>
+
+                        <div class="p-3 rounded-3 d-flex align-items-center justify-content-between gap-2" style="background: var(--bg-panel-alt); border: 2px solid var(--border-dark);">
+                            <div>
+                                <div class="fw-bold small text-white">¿Probamos comandos en vivo?</div>
+                                <div class="font-mono-code" style="font-size: 0.74rem; color: var(--accent-primary);">Escribe 'skills' o 'matrix' en Shell</div>
+                            </div>
+                            <button class="btn btn-sm btn-neo-primary" onclick="toggleTerminal()">&gt;_ SHELL</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 // 4 PILARES DE CARRERA CON 3D TILT -->
+    <section id="especialidades" class="py-5">
+        <div class="container">
+            <div class="mb-4" data-aos="fade-up">
+                <span class="section-tag mb-2">02 // PILARES DE CARRERA (3D INTERACTIVO)</span>
+                <h2 class="display-6 fw-bold mt-2">Especialidades técnicas en 2do ciclo</h2>
+            </div>
+
+            <div class="row g-4">
+                <!-- Pillar 1 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up">
+                    <div class="cyber-card tilt-card p-4 h-100 d-flex flex-column justify-content-between" onmouseenter="playSfx('hover')">
+                        <div>
+                            <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px; background: rgba(0, 245, 160, 0.14); border: 2px solid var(--accent-primary); border-radius: 10px; color: var(--accent-primary); font-size: 1.4rem;">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h4 class="fw-bold mb-2">Desarrollo Web Frontend</h4>
+                            <p class="small mb-4" style="color: var(--text-muted-cyber);">
+                                Maquetación responsiva con HTML5, CSS3, Bootstrap 5.3 y JavaScript ES6+ con animaciones e interactividad en tiempo real.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between font-mono-code small mb-1">
+                                <span>Nivel Práctico</span>
+                                <span style="color: var(--accent-primary);">92%</span>
+                            </div>
+                            <div class="cyber-progress">
+                                <div class="cyber-progress-bar" style="width: 92%; background: var(--accent-primary);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="70">
+                    <div class="cyber-card tilt-card p-4 h-100 d-flex flex-column justify-content-between" onmouseenter="playSfx('hover')">
+                        <div>
+                            <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px; background: rgba(0, 217, 245, 0.14); border: 2px solid var(--accent-cyan); border-radius: 10px; color: var(--accent-cyan); font-size: 1.4rem;">
+                                <i class="fa-brands fa-java"></i>
+                            </div>
+                            <h4 class="fw-bold mb-2">Lógica &amp; Programación POO</h4>
+                            <p class="small mb-4" style="color: var(--text-muted-cyber);">
+                                Clases, herencia, polimorfismo, estructuras de control y resolución de algoritmos aplicados en Java y JavaScript.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between font-mono-code small mb-1">
+                                <span>Nivel Práctico</span>
+                                <span style="color: var(--accent-cyan);">86%</span>
+                            </div>
+                            <div class="cyber-progress">
+                                <div class="cyber-progress-bar" style="width: 86%; background: var(--accent-cyan);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="140">
+                    <div class="cyber-card tilt-card p-4 h-100 d-flex flex-column justify-content-between" onmouseenter="playSfx('hover')">
+                        <div>
+                            <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px; background: rgba(139, 92, 246, 0.16); border: 2px solid var(--accent-purple); border-radius: 10px; color: #C4B5FD; font-size: 1.4rem;">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+                            <h4 class="fw-bold mb-2">Diseño UI/UX &amp; Figma</h4>
+                            <p class="small mb-4" style="color: var(--text-muted-cyber);">
+                                Wireframing, prototipos navegables, sistemas de diseño con tokens de color y tipografía de alto impacto visual.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between font-mono-code small mb-1">
+                                <span>Nivel Práctico</span>
+                                <span style="color: #C4B5FD;">89%</span>
+                            </div>
+                            <div class="cyber-progress">
+                                <div class="cyber-progress-bar" style="width: 89%; background: var(--accent-purple);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="210">
+                    <div class="cyber-card tilt-card p-4 h-100 d-flex flex-column justify-content-between" onmouseenter="playSfx('hover')">
+                        <div>
+                            <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px; background: rgba(255, 42, 133, 0.15); border: 2px solid var(--accent-pink); border-radius: 10px; color: var(--accent-pink); font-size: 1.4rem;">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <h4 class="fw-bold mb-2">Bases de Datos SQL/NoSQL</h4>
+                            <p class="small mb-4" style="color: var(--text-muted-cyber);">
+                                Modelado Entidad-Relación, normalización, consultas SQL avanzadas y persistencia documental en Firestore.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between font-mono-code small mb-1">
+                                <span>Nivel Práctico</span>
+                                <span style="color: var(--accent-pink);">84%</span>
+                            </div>
+                            <div class="cyber-progress">
+                                <div class="cyber-progress-bar" style="width: 84%; background: var(--accent-pink);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 // PORTAFOLIO DE PROYECTOS CON BASE DE DATOS EN TIEMPO REAL + GIFS -->
+    <section id="proyectos" class="py-5">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4" data-aos="fade-up">
+                <div>
+                    <span class="section-tag mb-2">03 // PORTAFOLIO EN TIEMPO REAL</span>
+                    <h2 class="display-6 fw-bold mt-2 mb-0">Proyectos de Software &amp; Diseño UI/UX</h2>
+                </div>
+                <div style="min-width: 270px;">
+                    <input type="text" id="projectSearchInput" class="form-control cyber-input" placeholder="Buscar por nombre o tecnología..." oninput="renderProjects()">
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4" data-aos="fade-up">
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="filter-pill active" data-cat="Todos" onclick="setProjectFilter('Todos', this)">Todos</button>
+                    <button class="filter-pill" data-cat="Web Frontend" onclick="setProjectFilter('Web Frontend', this)">Web Frontend</button>
+                    <button class="filter-pill" data-cat="UI/UX Design" onclick="setProjectFilter('UI/UX Design', this)">UI/UX Design</button>
+                    <button class="filter-pill" data-cat="Base de Datos & Lógica" onclick="setProjectFilter('Base de Datos & Lógica', this)">Base de Datos &amp; Lógica</button>
+                </div>
+                <button class="btn btn-sm btn-neo-outline" data-bs-toggle="modal" data-bs-target="#adminModal" onclick="playSfx('click')">
+                    <i class="fa-solid fa-plus me-1"></i> Publicar Proyecto en DB
+                </button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="row g-4" id="projectsGrid"></div>
+        </div>
+    </section>
+
+    <!-- 04 // TALLER INTERACTIVO DE 2DO CICLO (SANDBOX & LABORATORIO EN VIVO) -->
+    <section id="taller" class="py-5">
+        <div class="container">
+            <div class="mb-4" data-aos="fade-up">
+                <span class="section-tag mb-2">04 // SANDBOX &amp; LABORATORIO EN VIVO</span>
+                <h2 class="display-6 fw-bold mt-2">Taller Interactivo de 2do Ciclo</h2>
+                <p style="color: var(--text-muted-cyber);">Experimenta con 4 herramientas interactivas programadas en JavaScript puro.</p>
+            </div>
+
+            <!-- 4 Functional Tabs -->
+            <div class="d-flex flex-wrap gap-2 mb-4" data-aos="fade-up">
+                <button class="sandbox-tab active" onclick="switchSandbox('css', this)">
+                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i>1. CSS &amp; UI Styler
+                </button>
+                <button class="sandbox-tab" onclick="switchSandbox('sql', this)">
+                    <i class="fa-solid fa-database me-2"></i>2. SQL Query Lab
+                </button>
+                <button class="sandbox-tab" onclick="switchSandbox('poo', this)">
+                    <i class="fa-solid fa-calculator me-2"></i>3. Calculadora POO
+                </button>
+                <button class="sandbox-tab" onclick="switchSandbox('palette', this)">
+                    <i class="fa-solid fa-palette me-2"></i>4. Generador de Paletas
+                </button>
+            </div>
+
+            <!-- Sandbox Body -->
+            <div class="cyber-card-purple p-4 p-md-5" data-aos="fade-up">
+                <!-- TAB 1: CSS & UI STYLER -->
+                <div id="sandbox-css" class="sandbox-panel">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-6">
+                            <h4 class="fw-bold mb-3" style="color: var(--accent-primary);">CSS &amp; UI Styler Neo-Brutalista</h4>
+                            <div class="mb-3">
+                                <label class="form-label font-mono-code small">Texto del Componente</label>
+                                <input type="text" id="uiBtnText" class="form-control cyber-input" value="COMPILAR PROYECTO" oninput="updateUiSandbox()">
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-4">
+                                    <label class="form-label font-mono-code small">Color Neón</label>
+                                    <select id="uiBtnColor" class="form-select cyber-select" onchange="updateUiSandbox()">
+                                        <option value="#00F5A0" selected>Menta (#00F5A0)</option>
+                                        <option value="#00D9F5">Cian (#00D9F5)</option>
+                                        <option value="#8B5CF6">Violeta (#8B5CF6)</option>
+                                        <option value="#FF2A85">Rosa (#FF2A85)</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label class="form-label font-mono-code small">Radio (<span id="uiRadiusVal">8</span>px)</label>
+                                    <input type="range" id="uiRadiusRange" class="form-range mt-2" min="0" max="30" value="8" oninput="updateUiSandbox()">
+                                </div>
+                                <div class="col-sm-4">
+                                    <label class="form-label font-mono-code small">Sombra (<span id="uiShadowVal">6</span>px)</label>
+                                    <input type="range" id="uiShadowRange" class="form-range mt-2" min="0" max="14" value="6" oninput="updateUiSandbox()">
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-neo-primary" onclick="copyGeneratedCss()">
+                                <i class="fa-solid fa-copy me-1"></i> Copiar CSS Generado
+                            </button>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="p-4 rounded-3 text-center mb-3" style="background: #090B10; border: 2px dashed var(--border-dark);">
+                                <button id="uiPreviewBtn" onclick="playSfx('coin')" style="background:#00F5A0; color:#090B10; border:3px solid #000000; border-radius:8px; padding:14px 28px; font-family:'Space Grotesk',sans-serif; font-weight:700; box-shadow:6px 6px 0px #00D9F5;">
+                                    COMPILAR PROYECTO
+                                </button>
+                            </div>
+                            <pre class="font-mono-code p-3 rounded-3 mb-0 small" style="background:#090B10; border:2px solid var(--border-dark); color:var(--accent-cyan);" id="uiGeneratedCss"></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: SQL QUERY LAB (FILTRA TABLA REAL) -->
+                <div id="sandbox-sql" class="sandbox-panel d-none">
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <h4 class="fw-bold mb-2" style="color: var(--accent-cyan);">SQL Query Lab Interactivo</h4>
+                            <p class="small mb-3" style="color: var(--text-muted-cyber);">Selecciona filtros para ejecutar la consulta sobre los registros reales de Xiomara.</p>
+                            <div class="mb-3">
+                                <label class="form-label font-mono-code small">Cláusula WHERE</label>
+                                <select id="sqlFilterSelect" class="form-select cyber-select" onchange="runSqlLab()">
+                                    <option value="ALL">Sin filtro (Mostrar todos los registros)</option>
+                                    <option value="WEB">categoria = 'Web Frontend'</option>
+                                    <option value="UI">categoria = 'UI/UX Design'</option>
+                                    <option value="DB">categoria = 'Base de Datos & Lógica'</option>
+                                    <option value="POPULAR">aplausos &gt;= 20</option>
+                                </select>
+                            </div>
+                            <pre class="font-mono-code p-3 rounded-3 small mb-2" style="background:#090B10; border:2px solid var(--accent-cyan); color:var(--accent-primary);" id="sqlQueryText"></pre>
+                            <button class="btn btn-sm btn-neo-outline" onclick="copySqlLabQuery()">
+                                <i class="fa-solid fa-copy me-1"></i> Copiar Consulta SQL
+                            </button>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="table-responsive rounded-3" style="border: 2px solid var(--border-dark);">
+                                <table class="table table-sm cyber-table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>PROYECTO</th>
+                                            <th>CATEGORÍA</th>
+                                            <th>CICLO</th>
+                                            <th>APLAUSOS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sqlResultBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="font-mono-code small mt-2" style="color: var(--accent-primary);" id="sqlRowCountLabel"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: CALCULADORA POO -->
+                <div id="sandbox-poo" class="sandbox-panel d-none">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-6">
+                            <h4 class="fw-bold mb-3" style="color: var(--accent-primary);">Calculadora Académica POO (Java)</h4>
+                            <div class="row g-3 mb-3">
+                                <div class="col-4">
+                                    <label class="form-label font-mono-code small">Ev. Cont. 1 (25%)</label>
+                                    <input type="number" id="notaEc1" class="form-control cyber-input" min="0" max="20" value="18" oninput="calcPooGrade()">
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label font-mono-code small">Ev. Cont. 2 (35%)</label>
+                                    <input type="number" id="notaEc2" class="form-control cyber-input" min="0" max="20" value="17" oninput="calcPooGrade()">
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label font-mono-code small">Ex. Final (40%)</label>
+                                    <input type="number" id="notaEf" class="form-control cyber-input" min="0" max="20" value="19" oninput="calcPooGrade()">
+                                </div>
+                            </div>
+                            <div class="font-mono-code small" style="color: var(--text-muted-cyber);">
+                                Fórmula: <code>EC1*0.25 + EC2*0.35 + EF*0.40</code>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="p-4 rounded-3" style="background:#090B10; border:2px solid var(--accent-primary);">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="font-mono-code small" style="color: var(--text-muted-cyber);">new Alumno("Xiomara Cuya", 2)</span>
+                                    <span id="pooStatusBadge" class="badge" style="background: var(--accent-primary); color:#090B10;">APROBADO</span>
+                                </div>
+                                <div class="display-5 fw-extrabold font-syne mb-2" id="pooAverageDisplay" style="color: var(--accent-primary);">18.05 / 20</div>
+                                <div class="font-mono-code small" id="pooDiagOutput" style="color: var(--accent-cyan);">
+                                    &gt; Diagnóstico: Excelencia académica en 2do Ciclo.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: GENERADOR DE PALETAS -->
+                <div id="sandbox-palette" class="sandbox-panel d-none">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1" style="color: #C4B5FD;">Generador de Paletas UI/UX &amp; Contraste</h4>
+                            <p class="small mb-0" style="color: var(--text-muted-cyber);">Haz clic en cualquier tarjeta de color para copiar su código HEX.</p>
+                        </div>
+                        <button class="btn btn-neo-primary btn-sm px-3 py-2" onclick="generateRandomPalette()">
+                            <i class="fa-solid fa-shuffle me-1"></i> NUEVA COMBINACIÓN
+                        </button>
+                    </div>
+                    <div class="row g-3" id="paletteSwatchesRow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 // MURO DE RECOMENDACIONES & COMUNIDAD EN VIVO -->
+    <section id="comunidad" class="py-5">
+        <div class="container">
+            <div class="mb-4" data-aos="fade-up">
+                <span class="section-tag mb-2">05 // COMUNIDAD &amp; RESEÑAS EN VIVO</span>
+                <h2 class="display-6 fw-bold mt-2">Recomendaciones de compañeros, docentes y clientes</h2>
+            </div>
+
+            <div class="row g-4">
+                <!-- Publish Review Form -->
+                <div class="col-lg-4" data-aos="fade-up">
+                    <div class="cyber-card-primary p-4 h-100">
+                        <h4 class="fw-bold mb-2">Publicar recomendación</h4>
+                        <p class="small mb-3" style="color: var(--text-muted-cyber);">
+                            Guarda tu comentario en la base de datos en tiempo real.
+                        </p>
+                        <form id="testimonialForm" onsubmit="handleTestimonialSubmit(event)">
+                            <div class="mb-3">
+                                <label class="form-label font-mono-code small">Tu Nombre</label>
+                                <input type="text" id="revAuthor" class="form-control cyber-input" placeholder="Ej. Camila Torres" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label font-mono-code small">Rol / Carrera</label>
+                                <input type="text" id="revRole" class="form-control cyber-input" placeholder="Ej. Estudiante 2do Ciclo - Lima" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label font-mono-code small d-block">Calificación</label>
+                                <div id="starSelector" class="d-flex gap-1">
+                                    <button type="button" class="star-btn active" onclick="setRating(1)">★</button>
+                                    <button type="button" class="star-btn active" onclick="setRating(2)">★</button>
+                                    <button type="button" class="star-btn active" onclick="setRating(3)">★</button>
+                                    <button type="button" class="star-btn active" onclick="setRating(4)">★</button>
+                                    <button type="button" class="star-btn active" onclick="setRating(5)">★</button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label font-mono-code small">Mensaje</label>
+                                <textarea id="revText" rows="3" class="form-control cyber-input" placeholder="Escribe tu comentario sobre Xiomara..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-neo-primary w-100 py-2">
+                                <i class="fa-solid fa-paper-plane me-2"></i>GUARDAR EN DB
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Testimonials Cards -->
+                <div class="col-lg-8">
+                    <div class="row g-4" id="testimonialsGrid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06 // CONTACTO DIRECTO CON BASE DE DATOS -->
+    <section id="contacto" class="py-5">
+        <div class="container">
+            <div class="mb-4" data-aos="fade-up">
+                <span class="section-tag mb-2">06 // CONTACTO &amp; MENSAJERÍA DB</span>
+                <h2 class="display-6 fw-bold mt-2">Hablemos sobre proyectos o colaboración</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-5" data-aos="fade-up">
+                    <div class="cyber-card-cyan p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h3 class="fw-bold mb-3">Xiomara Cuya</h3>
+                            <p class="mb-4" style="color: var(--text-muted-cyber);">
+                                Estudiante de <strong class="text-white">2do ciclo de Diseño y Desarrollo de Software</strong> en Lima, Perú. Disponible para proyectos web, prototipos UI/UX, sistemas CRUD y aprendizaje colaborativo.
+                            </p>
+
+                            <div class="d-flex flex-column gap-3 mb-4">
+                                <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background: #090B10; border: 2px solid var(--border-dark);">
+                                    <i class="fa-solid fa-envelope fs-5" style="color: var(--accent-primary);"></i>
+                                    <div>
+                                        <div class="font-mono-code small" style="color: var(--text-muted-cyber);">EMAIL</div>
+                                        <div class="fw-bold font-mono-code small">contacto@xiomaracuya.dev</div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background: #090B10; border: 2px solid var(--border-dark);">
+                                    <i class="fa-solid fa-location-dot fs-5" style="color: var(--accent-cyan);"></i>
+                                    <div>
+                                        <div class="font-mono-code small" style="color: var(--text-muted-cyber);">CIUDAD</div>
+                                        <div class="fw-bold">Lima, Perú</div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background: #090B10; border: 2px solid var(--border-dark);">
+                                    <i class="fa-solid fa-graduation-cap fs-5" style="color: #C4B5FD;"></i>
+                                    <div>
+                                        <div class="font-mono-code small" style="color: var(--text-muted-cyber);">CARRERA</div>
+                                        <div class="fw-bold">Diseño y Desarrollo de Software (2do Ciclo)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-neo-primary py-3" data-bs-toggle="modal" data-bs-target="#cvModal" onclick="playSfx('click')">
+                            <i class="fa-solid fa-file-pdf me-2"></i>VER / DESCARGAR CURRÍCULUM VITAE
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+                    <div class="cyber-card p-4 p-md-5 h-100">
+                        <h4 class="fw-bold mb-1">Envía un mensaje directo</h4>
+                        <p class="small mb-4" style="color: var(--text-muted-cyber);">
+                            Se almacena al instante en la base de datos y puedes verlo en <strong style="color: var(--accent-primary);">Admin DB</strong>.
+                        </p>
+
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label font-mono-code small">Nombre</label>
+                                    <input type="text" id="contactName" class="form-control cyber-input" placeholder="Tu nombre completo" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label font-mono-code small">Correo Electrónico</label>
+                                    <input type="email" id="contactEmail" class="form-control cyber-input" placeholder="tu@correo.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label font-mono-code small">Asunto</label>
+                                    <input type="text" id="contactSubject" class="form-control cyber-input" placeholder="Ej. Desarrollo Web, Diseño UI/UX, Proyecto..." required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label font-mono-code small">Mensaje</label>
+                                    <textarea id="contactMessage" rows="4" class="form-control cyber-input" placeholder="Escribe aquí los detalles..." required></textarea>
+                                </div>
+                                <div class="col-12 pt-2">
+                                    <button type="submit" class="btn btn-neo-primary w-100 py-3">
+                                        <i class="fa-solid fa-paper-plane me-2"></i>ENVIAR MENSAJE A BASE DE DATOS
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-4 mt-5" style="background: #07090D; border-top: 3px solid var(--border-dark);">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="font-mono-code small">
+                <span style="color: var(--accent-primary); font-weight: 700;">XC.DEV</span> © 2026 — <strong>Xiomara Cuya</strong> • Diseño y Desarrollo de Software (2do Ciclo) • Lima, Perú
+            </div>
+            <div class="d-flex gap-3">
+                <a href="#hero" class="font-mono-code small text-decoration-none" style="color: var(--accent-cyan);">↑ SUBIR</a>
+                <a href="#" class="font-mono-code small text-decoration-none" style="color: var(--accent-primary);" onclick="event.preventDefault(); toggleTerminal();">&gt;_ SHELL</a>
+                <a href="#" class="font-mono-code small text-decoration-none" style="color: #C4B5FD;" data-bs-toggle="modal" data-bs-target="#adminModal">ADMIN DB</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING TERMINAL BUTTON & DRAWER ('>_ XIOMARA_SHELL') -->
+    <button class="terminal-fab" onclick="toggleTerminal()" title="Atajo: Ctrl + K">
+        &gt;_ XIOMARA_SHELL
+    </button>
+
+    <div class="floating-terminal" id="floatingTerminal">
+        <div class="px-3 py-2 d-flex justify-content-between align-items-center" style="background: #171D2D; border-bottom: 2px solid var(--border-dark);">
+            <span class="font-mono-code small fw-bold" style="color: var(--accent-primary);">
+                &gt;_ XIOMARA_SHELL v2.0 (Lima, PE)
+            </span>
+            <button type="button" class="btn-close btn-close-white btn-sm" onclick="toggleTerminal()"></button>
+        </div>
+        <div class="terminal-output" id="terminalOutput">
+            <div style="color: var(--accent-cyan);">Bienvenida/o a la consola interactiva de Xiomara Cuya.</div>
+            <div>Escribe <span style="color: var(--accent-primary);">help</span> para ver los comandos disponibles.</div>
+        </div>
+        <form class="d-flex border-top" style="border-color: var(--border-dark) !important;" onsubmit="handleTerminalCommand(event)">
+            <span class="px-2 py-2 font-mono-code small" style="color: var(--accent-primary);">$</span>
+            <input type="text" id="terminalInput" class="form-control border-0 bg-transparent text-white font-mono-code small shadow-none" placeholder="Escribe un comando (ej. help, matrix, juego)..." autocomplete="off">
+        </form>
+    </div>
+
+    <!-- PROJECT INSPECTOR MODAL -->
+    <div class="modal fade cyber-modal" id="projectDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title font-syne fw-bold" id="modalProjTitle">Inspección de Proyecto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modalProjMedia" class="rounded-3 mb-3 overflow-hidden" style="height: 220px; border: 2px solid var(--border-dark); background: #090B10;"></div>
+                    <div class="d-flex flex-wrap gap-2 mb-3" id="modalProjBadges"></div>
+                    <p id="modalProjDesc" style="color: var(--text-bone); line-height: 1.7;"></p>
+                    <div class="p-3 rounded-3" style="background: #090B10; border: 2px solid var(--border-dark);">
+                        <div class="font-mono-code small mb-1" style="color: var(--accent-primary);">STACK &amp; ARQUITECTURA DE 2DO CICLO:</div>
+                        <div id="modalProjStack" class="font-mono-code small text-white"></div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-neo-primary btn-sm px-3 py-2" id="modalLikeBtn">
+                        <i class="fa-solid fa-hands-clapping me-1"></i> Aplaudir Proyecto
+                    </button>
+                    <button type="button" class="btn btn-neo-dark btn-sm px-3 py-2" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN DB MODAL -->
+    <div class="modal fade cyber-modal" id="adminModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title font-syne fw-bold" style="color: var(--accent-primary);">
+                            <i class="fa-solid fa-database me-2"></i>ADMIN DB — PORTAFOLIO XIOMARA CUYA
+                        </h5>
+                        <div class="font-mono-code small" style="color: var(--accent-cyan);" id="adminDbEngineLabel">
+                            Motor: Base de Datos en Tiempo Real Activa
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-pills gap-2 mb-4" role="tablist">
+                        <li class="nav-item">
+                            <button class="filter-pill active" data-bs-toggle="pill" data-bs-target="#adminProjPane" type="button">
+                                Proyectos (<span id="adminProjCount">0</span>)
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="filter-pill" data-bs-toggle="pill" data-bs-target="#adminMsgPane" type="button">
+                                Mensajes (<span id="adminMsgCount">0</span>)
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="filter-pill" data-bs-toggle="pill" data-bs-target="#adminRevPane" type="button">
+                                Reseñas (<span id="adminRevCount">0</span>)
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- Projects CRUD -->
+                        <div class="tab-pane fade show active" id="adminProjPane">
+                            <div class="row g-4">
+                                <div class="col-lg-5">
+                                    <div class="p-3 rounded-3" style="background: #090B10; border: 2px solid var(--accent-primary);">
+                                        <h6 class="fw-bold mb-3" style="color: var(--accent-primary);">+ Nuevo Proyecto en Base de Datos</h6>
+                                        <form onsubmit="handleAdminAddProject(event)">
+                                            <div class="mb-2">
+                                                <label class="form-label font-mono-code small">Título del Proyecto</label>
+                                                <input type="text" id="newProjTitle" class="form-control cyber-input" placeholder="Ej. Dashboard Ventas SQL" required>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label font-mono-code small">Categoría</label>
+                                                <select id="newProjCat" class="form-select cyber-select">
+                                                    <option value="Web Frontend">Web Frontend</option>
+                                                    <option value="UI/UX Design">UI/UX Design</option>
+                                                    <option value="Base de Datos & Lógica">Base de Datos &amp; Lógica</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label font-mono-code small">Tecnologías (separadas por coma)</label>
+                                                <input type="text" id="newProjTech" class="form-control cyber-input" placeholder="HTML5, Bootstrap 5, JavaScript, SQL" required>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label font-mono-code small">URL de Imagen o GIF (Opcional)</label>
+                                                <input type="url" id="newProjGif" class="form-control cyber-input" placeholder="https://... (dejar vacío para arte vectorial)">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label font-mono-code small">Descripción</label>
+                                                <textarea id="newProjDesc" rows="2" class="form-control cyber-input" placeholder="Descripción técnica del proyecto..." required></textarea>
+                                            </div>
+                                            <button type="submit" class="btn btn-neo-primary w-100 py-2">PUBLICAR PROYECTO</button>
+                                        </form>
+                                    </div>
+                                </div>
+                                <div class="col-lg-7">
+                                    <div class="d-flex flex-column gap-2" id="adminProjectsList"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Messages Inbox -->
+                        <div class="tab-pane fade" id="adminMsgPane">
+                            <div class="d-flex flex-column gap-3" id="adminMessagesList"></div>
+                        </div>
+
+                        <!-- Testimonials Moderation -->
+                        <div class="tab-pane fade" id="adminRevPane">
+                            <div class="d-flex flex-column gap-3" id="adminTestimonialsList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CV MODAL -->
+    <div class="modal fade cyber-modal" id="cvModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title font-syne fw-bold" style="color: var(--accent-primary);">
+                        CURRÍCULUM VITAE — XIOMARA CUYA (LIMA, PERÚ)
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="cvPrintableArea">
+                    <div class="p-4 rounded-3" style="background: #090B10; border: 2px solid var(--accent-cyan);">
+                        <div class="d-flex flex-wrap justify-content-between align-items-start border-bottom pb-3 mb-3" style="border-color: var(--border-dark) !important;">
+                            <div>
+                                <h3 class="fw-bold mb-1">Xiomara Cuya</h3>
+                                <div class="font-mono-code small" style="color: var(--accent-primary);">
+                                    Diseño y Desarrollo de Software — 2do Ciclo
+                                </div>
+                            </div>
+                            <div class="font-mono-code small text-md-end" style="color: var(--text-muted-cyber);">
+                                <div>Lima, Perú</div>
+                                <div>contacto@xiomaracuya.dev</div>
+                            </div>
+                        </div>
+
+                        <h6 class="font-mono-code fw-bold" style="color: var(--accent-cyan);">PERFIL PROFESIONAL</h6>
+                        <p class="small mb-3" style="color: var(--text-bone);">
+                            Estudiante de 2do ciclo de la carrera de Diseño y Desarrollo de Software en Lima, Perú, especializada en desarrollo web frontend (HTML5, CSS3, Bootstrap 5, JavaScript ES6+), diseño UI/UX en Figma, programación orientada a objetos en Java y modelado de bases de datos relacionales SQL.
+                        </p>
+
+                        <h6 class="font-mono-code fw-bold" style="color: var(--accent-cyan);">FORMACIÓN ACADÉMICA</h6>
+                        <ul class="small mb-3" style="color: var(--text-bone);">
+                            <li><strong>Carrera de Diseño y Desarrollo de Software</strong> — 2do Ciclo en curso (Lima, Perú).</li>
+                        </ul>
+
+                        <h6 class="font-mono-code fw-bold" style="color: var(--accent-cyan);">COMPETENCIAS TÉCNICAS</h6>
+                        <div class="row small mb-3" style="color: var(--text-bone);">
+                            <div class="col-sm-6">
+                                • HTML5, CSS3, Bootstrap 5.3<br>
+                                • JavaScript ES6+, Canvas 2D &amp; Web Audio API<br>
+                                • Diseño UI/UX, Wireframing &amp; Figma
+                            </div>
+                            <div class="col-sm-6">
+                                • Java (Programación Orientada a Objetos)<br>
+                                • SQL Server, MySQL &amp; Firebase Firestore<br>
+                                • Control de Versiones con Git &amp; GitHub
+                            </div>
+                        </div>
+
+                        <h6 class="font-mono-code fw-bold" style="color: var(--accent-cyan);">PROYECTOS DESTACADOS</h6>
+                        <ul class="small mb-0" style="color: var(--text-bone);">
+                            <li><strong>Portal Académico Interactivo 2do Ciclo:</strong> Gestión de cursos, horarios y recursos estudiantiles.</li>
+                            <li><strong>Sistema CRUD de Inventario SQL:</strong> Base de datos relacional normalizada con interfaz web en tiempo real.</li>
+                            <li><strong>Rediseño UI/UX App de Movilidad Lima:</strong> Prototipo navegable con sistema de diseño oscuro.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-neo-outline btn-sm px-3 py-2" onclick="downloadCvTxt()">
+                        <i class="fa-solid fa-file-lines me-1"></i> Descargar .TXT
+                    </button>
+                    <button type="button" class="btn btn-neo-primary btn-sm px-3 py-2" onclick="window.print()">
+                        <i class="fa-solid fa-print me-1"></i> Imprimir / Guardar PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="cyberToast" class="cyber-toast">
+        <i class="fa-solid fa-circle-check me-2" style="color: var(--accent-primary);"></i>
+        <span id="cyberToastMsg">Operación completada</span>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Firebase Firestore + LocalStorage Real-Time Database Module -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const DEFAULT_PROJECTS = [
+            {
+                id: 'proj-1',
+                title: 'Portal Académico Interactivo 2do Ciclo',
+                category: 'Web Frontend',
+                tech: ['HTML5', 'Bootstrap 5', 'JavaScript'],
+                desc: 'Plataforma web responsiva desarrollada para organizar cursos, sílabos y entregas de laboratorio de Diseño y Desarrollo de Software en Lima.',
+                likes: 28,
+                gifUrl: 'https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif',
+                accent: '#00F5A0'
+            },
+            {
+                id: 'proj-2',
+                title: 'Sistema CRUD & Inventario SQL',
+                category: 'Base de Datos & Lógica',
+                tech: ['SQL Server', 'JavaScript', 'Firestore'],
+                desc: 'Base de datos relacional normalizada conectada a un panel web interactivo con filtros SQL dinámicos y persistencia en tiempo real.',
+                likes: 23,
+                gifUrl: 'https://media.giphy.com/media/26tn33aiTi1jkl6H6/giphy.gif',
+                accent: '#00D9F5'
+            },
+            {
+                id: 'proj-3',
+                title: 'Sistema UI/UX App Movilidad Lima',
+                category: 'UI/UX Design',
+                tech: ['Figma', 'UI System', 'Prototipado'],
+                desc: 'Diseño de interfaz de alto contraste y prototipo interactivo pensado para optimizar rutas urbanas y tiempos de viaje en Lima.',
+                likes: 34,
+                gifUrl: 'https://media.giphy.com/media/l46Cy1rHbQ92uuLXa/giphy.gif',
+                accent: '#8B5CF6'
+            },
+            {
+                id: 'proj-4',
+                title: 'Motor de Evaluación POO en Java',
+                category: 'Base de Datos & Lógica',
+                tech: ['Java POO', 'Algoritmos', 'Estructuras'],
+                desc: 'Aplicación estructurada con clases, herencia y encapsulamiento para calcular promedios ponderados y generar reportes académicos.',
+                likes: 19,
+                gifUrl: '',
+                accent: '#FF2A85'
+            },
+            {
+                id: 'proj-5',
+                title: 'Landing Interactiva Estudio Cyber-UI',
+                category: 'Web Frontend',
+                tech: ['CSS Grid', 'Canvas 2D', 'Web Audio'],
+                desc: 'Experiencia web neo-brutalista con sintetizador de audio retro, partículas reactivas y componentes accesibles.',
+                likes: 26,
+                gifUrl: '',
+                accent: '#00F5A0'
+            },
+            {
+                id: 'proj-6',
+                title: 'Kit de Componentes Figma & Bootstrap',
+                category: 'UI/UX Design',
+                tech: ['Design Tokens', 'Bootstrap 5', 'Figma'],
+                desc: 'Biblioteca de tarjetas, botones, modales y formularios con sombras duras desplazadas lista para producción.',
+                likes: 21,
+                gifUrl: '',
+                accent: '#00D9F5'
+            }
+        ];
+
+        const DEFAULT_TESTIMONIALS = [
+            {
+                id: 'rev-1',
+                author: 'Valeria Mendoza',
+                role: 'Compañera de 2do Ciclo — Lima',
+                rating: 5,
+                text: 'Xiomara combina muy bien la lógica de programación con el diseño UI/UX. Sus proyectos siempre destacan en clase por su interactividad.'
+            },
+            {
+                id: 'rev-2',
+                author: 'Ing. Roberto Salazar',
+                role: 'Docente de Programación & Bases de Datos',
+                rating: 5,
+                text: 'Excelente desempeño en 2do ciclo. Sus entregables demuestran dominio en consultas SQL, estructuras POO y desarrollo frontend.'
+            },
+            {
+                id: 'rev-3',
+                author: 'Diego Paredes',
+                role: 'Emprendedor — Miraflores, Lima',
+                rating: 5,
+                text: 'Nos ayudó con el prototipo y maquetación web de nuestro catálogo. Muy creativa, puntual y comunicativa.'
+            }
+        ];
+
+        const DEFAULT_MESSAGES = [
+            {
+                id: 'msg-1',
+                name: 'Andrea Quispe',
+                email: 'andrea.q@ejemplo.pe',
+                subject: 'Invitación Hackathon Universitaria Lima',
+                message: 'Hola Xiomara, nos encantó tu portafolio interactivo de 2do ciclo. ¿Te gustaría unirte como UI/UX & Frontend Dev?',
+                date: 'Hoy, 11:15 AM'
+            }
+        ];
+
+        window.appState = {
+            projects: [],
+            testimonials: [],
+            messages: [],
+            currentFilter: 'Todos',
+            selectedRating: 5,
+            useFirestore: false,
+            db: null,
+            user: null,
+            appId: typeof __app_id !== 'undefined' ? __app_id : 'xiomara-cuya-v3'
+        };
+
+        function loadLocal() {
+            const p = localStorage.getItem('xc_projects_v3');
+            const t = localStorage.getItem('xc_testimonials_v3');
+            const m = localStorage.getItem('xc_messages_v3');
+
+            window.appState.projects = p ? JSON.parse(p) : [...DEFAULT_PROJECTS];
+            window.appState.testimonials = t ? JSON.parse(t) : [...DEFAULT_TESTIMONIALS];
+            window.appState.messages = m ? JSON.parse(m) : [...DEFAULT_MESSAGES];
+            saveLocal();
+        }
+
+        function saveLocal() {
+            localStorage.setItem('xc_projects_v3', JSON.stringify(window.appState.projects));
+            localStorage.setItem('xc_testimonials_v3', JSON.stringify(window.appState.testimonials));
+            localStorage.setItem('xc_messages_v3', JSON.stringify(window.appState.messages));
+        }
+
+        async function initDatabase() {
+            loadLocal();
+            renderAll();
+
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    const auth = getAuth(app);
+                    const db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    window.appState.db = db;
+                    window.appState.user = auth.currentUser;
+                    window.appState.useFirestore = true;
+
+                    document.getElementById('dbStatusBadge').innerHTML =
+                        '<i class="fa-solid fa-cloud-bolt me-1" style="color: var(--accent-primary);"></i> Cloud DB Activa';
+                    document.getElementById('adminDbEngineLabel').textContent =
+                        'Motor: Firebase Firestore + Respaldo Local Sincronizado';
+
+                    const projCol = collection(db, 'artifacts', window.appState.appId, 'public', 'data', 'projects');
+                    onSnapshot(projCol, (snap) => {
+                        if (!snap.empty) {
+                            window.appState.projects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                            saveLocal();
+                            renderAll();
+                        }
+                    });
+
+                    const revCol = collection(db, 'artifacts', window.appState.appId, 'public', 'data', 'testimonials');
+                    onSnapshot(revCol, (snap) => {
+                        if (!snap.empty) {
+                            window.appState.testimonials = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                            saveLocal();
+                            renderAll();
+                        }
+                    });
+
+                    const msgCol = collection(db, 'artifacts', window.appState.appId, 'public', 'data', 'messages');
+                    onSnapshot(msgCol, (snap) => {
+                        if (!snap.empty) {
+                            window.appState.messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                            saveLocal();
+                            renderAll();
+                        }
+                    });
+                }
+            } catch (err) {
+                console.warn('Modo respaldo local activo:', err);
+            }
+        }
+
+        window.getSvgFallback = function(project, idx) {
+            const accents = ['#00F5A0', '#00D9F5', '#8B5CF6', '#FF2A85'];
+            const color = project.accent || accents[idx % accents.length];
+            return `
+            <svg viewBox="0 0 400 185" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="background:#090B10;">
+                <defs>
+                    <pattern id="pGrid${idx}" width="24" height="24" patternUnits="userSpaceOnUse">
+                        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E2638" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="400" height="185" fill="url(#pGrid${idx})"/>
+                <rect x="44" y="26" width="312" height="133" rx="10" fill="#121622" stroke="${color}" stroke-width="3"/>
+                <circle cx="62" cy="42" r="4" fill="#FF5F56"/>
+                <circle cx="76" cy="42" r="4" fill="#FFBD2E"/>
+                <circle cx="90" cy="42" r="4" fill="#27C93F"/>
+                <text x="200" y="96" fill="${color}" font-family="JetBrains Mono, monospace" font-size="15" font-weight="bold" text-anchor="middle">${project.category.toUpperCase()}</text>
+                <text x="200" y="120" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">XIOMARA CUYA // 2DO CICLO</text>
+            </svg>`;
+        };
+
+        window.renderProjects = function() {
+            const grid = document.getElementById('projectsGrid');
+            const search = (document.getElementById('projectSearchInput')?.value || '').toLowerCase();
+
+            const filtered = window.appState.projects.filter(p => {
+                const matchCat = window.appState.currentFilter === 'Todos' || p.category === window.appState.currentFilter;
+                const techStr = Array.isArray(p.tech) ? p.tech.join(' ') : (p.tech || '');
+                const matchSearch = p.title.toLowerCase().includes(search) ||
+                                    p.desc.toLowerCase().includes(search) ||
+                                    techStr.toLowerCase().includes(search);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-12">
+                        <div class="cyber-card p-5 text-center">
+                            <div class="font-mono-code text-warning mb-2">0 PROYECTOS ENCONTRADOS</div>
+                            <p class="small mb-0" style="color: var(--text-muted-cyber);">Cambia el filtro o agrega un proyecto nuevo en Admin DB.</p>
+                        </div>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((proj, idx) => {
+                const techs = Array.isArray(proj.tech) ? proj.tech : String(proj.tech).split(',').map(s => s.trim());
+                const mediaHtml = proj.gifUrl
+                    ? `<img src="${proj.gifUrl}" alt="${proj.title}" onerror="this.parentElement.innerHTML = window.getSvgFallback({category:'${proj.category}', accent:'${proj.accent || '#00F5A0'}'}, ${idx})">`
+                    : window.getSvgFallback(proj, idx);
+
+                return `
+                <div class="col-md-6 col-lg-4">
+                    <div class="cyber-card h-100 d-flex flex-column justify-content-between overflow-hidden">
+                        <div>
+                            <div class="project-art">
+                                ${mediaHtml}
+                                <span class="position-absolute top-0 end-0 m-2 px-2 py-1 font-mono-code fw-bold" style="background:#090B10; color:var(--accent-primary); border:2px solid var(--accent-primary); font-size:0.7rem; border-radius:6px;">
+                                    ${proj.category}
+                                </span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="fw-bold mb-2">${proj.title}</h4>
+                                <p class="small mb-3" style="color: var(--text-muted-cyber);">${proj.desc}</p>
+                                <div class="d-flex flex-wrap gap-1">
+                                    ${techs.map(t => `<span class="badge font-mono-code" style="background:#171D2D; color:var(--accent-cyan); border:1px solid var(--border-dark);">${t}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="px-4 pb-4 pt-2 d-flex justify-content-between align-items-center border-top" style="border-color: var(--border-dark) !important;">
+                            <button class="btn btn-sm btn-neo-outline" onclick="likeProject('${proj.id}')">
+                                <i class="fa-solid fa-hands-clapping me-1"></i> ${proj.likes || 0}
+                            </button>
+                            <button class="btn btn-sm btn-neo-primary" onclick="openProjectDetail('${proj.id}')">
+                                INSPECCIONAR PROYECTO
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        };
+
+        window.setProjectFilter = function(cat, btn) {
+            playSfx('click');
+            window.appState.currentFilter = cat;
+            document.querySelectorAll('.filter-pill').forEach(el => {
+                if (el.dataset.cat) el.classList.remove('active');
+            });
+            btn.classList.add('active');
+            renderProjects();
+        };
+
+        window.likeProject = async function(id) {
+            playSfx('coin');
+            const idx = window.appState.projects.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            window.appState.projects[idx].likes = (window.appState.projects[idx].likes || 0) + 1;
+            saveLocal();
+            renderAll();
+            showToast('¡Aplauso guardado en la base de datos!');
+
+            if (window.appState.useFirestore && window.appState.user) {
+                try {
+                    const ref = doc(window.appState.db, 'artifacts', window.appState.appId, 'public', 'data', 'projects', id);
+                    await updateDoc(ref, { likes: window.appState.projects[idx].likes });
+                } catch (e) {}
+            }
+        };
+
+        window.openProjectDetail = function(id) {
+            playSfx('click');
+            const proj = window.appState.projects.find(p => p.id === id);
+            if (!proj) return;
+            const techs = Array.isArray(proj.tech) ? proj.tech : String(proj.tech).split(',').map(s => s.trim());
+
+            document.getElementById('modalProjTitle').textContent = proj.title;
+            document.getElementById('modalProjMedia').innerHTML = proj.gifUrl
+                ? `<img src="${proj.gifUrl}" alt="${proj.title}" style="width:100%; height:100%; object-fit:cover;" onerror="this.parentElement.innerHTML = window.getSvgFallback({category:'${proj.category}'}, 0)">`
+                : window.getSvgFallback(proj, 0);
+            document.getElementById('modalProjDesc').textContent = proj.desc;
+            document.getElementById('modalProjStack').textContent = techs.join('  •  ');
+            document.getElementById('modalProjBadges').innerHTML = `
+                <span class="badge font-mono-code" style="background:var(--accent-primary); color:#090B10;">${proj.category}</span>
+                <span class="badge font-mono-code" style="background:var(--accent-purple); color:#fff;">Aplausos: ${proj.likes || 0}</span>
+                <span class="badge font-mono-code" style="background:#171D2D; color:var(--accent-cyan); border:1px solid var(--accent-cyan);">2do Ciclo • Lima</span>
+            `;
+            document.getElementById('modalLikeBtn').onclick = () => {
+                likeProject(id);
+                openProjectDetail(id);
+            };
+
+            new bootstrap.Modal(document.getElementById('projectDetailModal')).show();
+        };
+
+        function renderTestimonials() {
+            const grid = document.getElementById('testimonialsGrid');
+            grid.innerHTML = window.appState.testimonials.map(rev => {
+                const stars = '★'.repeat(rev.rating || 5) + '☆'.repeat(5 - (rev.rating || 5));
+                return `
+                <div class="col-md-6">
+                    <div class="cyber-card p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span style="color: #FACC15; letter-spacing: 2px;">${stars}</span>
+                                <span class="font-mono-code" style="font-size: 0.7rem; color: var(--accent-primary);">DB VERIFICADO</span>
+                            </div>
+                            <p class="small mb-3" style="color: var(--text-bone); line-height: 1.65;">"${rev.text}"</p>
+                        </div>
+                        <div class="pt-2 border-top" style="border-color: var(--border-dark) !important;">
+                            <div class="fw-bold small text-white">${rev.author}</div>
+                            <div class="font-mono-code" style="font-size: 0.74rem; color: var(--accent-cyan);">${rev.role}</div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        window.setRating = function(val) {
+            playSfx('click');
+            window.appState.selectedRating = val;
+            document.querySelectorAll('#starSelector .star-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx < val);
+            });
+        };
+
+        window.handleTestimonialSubmit = async function(e) {
+            e.preventDefault();
+            playSfx('coin');
+            const newRev = {
+                id: 'rev-' + Date.now(),
+                author: document.getElementById('revAuthor').value.trim(),
+                role: document.getElementById('revRole').value.trim(),
+                rating: window.appState.selectedRating,
+                text: document.getElementById('revText').value.trim()
+            };
+
+            window.appState.testimonials.unshift(newRev);
+            saveLocal();
+            renderAll();
+            e.target.reset();
+            setRating(5);
+            showToast('¡Recomendación publicada en tiempo real!');
+
+            if (window.appState.useFirestore && window.appState.user) {
+                try {
+                    await addDoc(collection(window.appState.db, 'artifacts', window.appState.appId, 'public', 'data', 'testimonials'), newRev);
+                } catch (err) {}
+            }
+        };
+
+        window.handleContactSubmit = async function(e) {
+            e.preventDefault();
+            playSfx('coin');
+            const newMsg = {
+                id: 'msg-' + Date.now(),
+                name: document.getElementById('contactName').value.trim(),
+                email: document.getElementById('contactEmail').value.trim(),
+                subject: document.getElementById('contactSubject').value.trim(),
+                message: document.getElementById('contactMessage').value.trim(),
+                date: new Date().toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' })
+            };
+
+            window.appState.messages.unshift(newMsg);
+            saveLocal();
+            renderAll();
+            e.target.reset();
+            showToast('¡Mensaje guardado en la base de datos!');
+
+            if (window.appState.useFirestore && window.appState.user) {
+                try {
+                    await addDoc(collection(window.appState.db, 'artifacts', window.appState.appId, 'public', 'data', 'messages'), newMsg);
+                } catch (err) {}
+            }
+        };
+
+        function renderAdminPanel() {
+            document.getElementById('adminProjCount').textContent = window.appState.projects.length;
+            document.getElementById('adminMsgCount').textContent = window.appState.messages.length;
+            document.getElementById('adminRevCount').textContent = window.appState.testimonials.length;
+
+            document.getElementById('adminProjectsList').innerHTML = window.appState.projects.map(p => `
+                <div class="p-3 rounded-3 d-flex justify-content-between align-items-center gap-2" style="background:#090B10; border:2px solid var(--border-dark);">
+                    <div>
+                        <div class="fw-bold small text-white">${p.title}</div>
+                        <div class="font-mono-code" style="font-size:0.74rem; color:var(--accent-cyan);">${p.category} • Aplausos: ${p.likes || 0}</div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger font-mono-code" onclick="adminDeleteProject('${p.id}')">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            document.getElementById('adminMessagesList').innerHTML = window.appState.messages.length === 0
+                ? '<div class="p-4 text-center font-mono-code small" style="color:var(--text-muted-cyber);">Bandeja vacía.</div>'
+                : window.appState.messages.map(m => `
+                <div class="p-3 rounded-3" style="background:#090B10; border:2px solid var(--accent-cyan);">
+                    <div class="d-flex justify-content-between align-items-start mb-1">
+                        <div>
+                            <strong class="text-white">${m.name}</strong>
+                            <span class="font-mono-code small ms-2" style="color:var(--accent-primary);">(${m.email})</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="font-mono-code" style="font-size:0.72rem; color:var(--text-muted-cyber);">${m.date || ''}</span>
+                            <button class="btn btn-sm btn-outline-danger" onclick="adminDeleteMessage('${m.id}')"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="font-mono-code small mb-1" style="color:var(--accent-cyan);">Asunto: ${m.subject}</div>
+                    <p class="small mb-0" style="color:var(--text-bone);">${m.message}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('adminTestimonialsList').innerHTML = window.appState.testimonials.map(r => `
+                <div class="p-3 rounded-3 d-flex justify-content-between align-items-center gap-3" style="background:#090B10; border:2px solid var(--border-dark);">
+                    <div>
+                        <div class="fw-bold small text-white">${r.author} <span style="color:#FACC15;">(${'★'.repeat(r.rating || 5)})</span></div>
+                        <div class="small" style="color:var(--text-muted-cyber);">"${r.text}"</div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger" onclick="adminDeleteTestimonial('${r.id}')"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+
+        window.handleAdminAddProject = async function(e) {
+            e.preventDefault();
+            playSfx('coin');
+            const newProj = {
+                id: 'proj-' + Date.now(),
+                title: document.getElementById('newProjTitle').value.trim(),
+                category: document.getElementById('newProjCat').value,
+                tech: document.getElementById('newProjTech').value.split(',').map(s => s.trim()).filter(Boolean),
+                gifUrl: document.getElementById('newProjGif').value.trim(),
+                desc: document.getElementById('newProjDesc').value.trim(),
+                likes: 1,
+                accent: '#00F5A0'
+            };
+
+            window.appState.projects.unshift(newProj);
+            saveLocal();
+            renderAll();
+            e.target.reset();
+            showToast('¡Nuevo proyecto publicado en el portafolio!');
+
+            if (window.appState.useFirestore && window.appState.user) {
+                try {
+                    await addDoc(collection(window.appState.db, 'artifacts', window.appState.appId, 'public', 'data', 'projects'), newProj);
+                } catch (err) {}
+            }
+        };
+
+        window.adminDeleteProject = async function(id) {
+            playSfx('hit');
+            window.appState.projects = window.appState.projects.filter(p => p.id !== id);
+            saveLocal();
+            renderAll();
+            showToast('Proyecto eliminado');
+            if (window.appState.useFirestore && window.appState.user) {
+                try { await deleteDoc(doc(window.appState.db, 'artifacts', window.appState.appId, 'public', 'data', 'projects', id)); } catch (e) {}
+            }
+        };
+
+        window.adminDeleteMessage = async function(id) {
+            playSfx('hit');
+            window.appState.messages = window.appState.messages.filter(m => m.id !== id);
+            saveLocal();
+            renderAll();
+            showToast('Mensaje eliminado');
+            if (window.appState.useFirestore && window.appState.user) {
+                try { await deleteDoc(doc(window.appState.db, 'artifacts', window.appState.appId, 'public', 'data', 'messages', id)); } catch (e) {}
+            }
+        };
+
+        window.adminDeleteTestimonial = async function(id) {
+            playSfx('hit');
+            window.appState.testimonials = window.appState.testimonials.filter(r => r.id !== id);
+            saveLocal();
+            renderAll();
+            showToast('Reseña eliminada');
+            if (window.appState.useFirestore && window.appState.user) {
+                try { await deleteDoc(doc(window.appState.db, 'artifacts', window.appState.appId, 'public', 'data', 'testimonials', id)); } catch (e) {}
+            }
+        };
+
+        function renderAll() {
+            renderProjects();
+            renderTestimonials();
+            renderAdminPanel();
+            if (typeof window.runSqlLab === 'function') window.runSqlLab();
+        }
+
+        initDatabase();
+    </script>
+
+    <!-- Web Audio API Synthesizer, Interactive Console Game, 3D Tilt, Terminal Shell & Sandboxes -->
+    <script>
+        // ==========================================
+        // 1. WEB AUDIO API RETRO SOUND SYNTHESIZER
+        // ==========================================
+        let sfxEnabled = true;
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSfx(type) {
+            if (!sfxEnabled) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.05);
+                    gain.gain.setValueAtTime(0.04, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'hover') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(340, now);
+                    gain.gain.setValueAtTime(0.015, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+                    osc.start(now);
+                    osc.stop(now + 0.035);
+                } else if (type === 'jump') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.exponentialRampToValueAtTime(620, now + 0.12);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+                    osc.start(now);
+                    osc.stop(now + 0.14);
+                } else if (type === 'coin') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(660, now);
+                    osc.frequency.setValueAtTime(990, now + 0.06);
+                    gain.gain.setValueAtTime(0.055, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                    osc.start(now);
+                    osc.stop(now + 0.17);
+                } else if (type === 'hit') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(55, now + 0.18);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSfx() {
+            sfxEnabled = !sfxEnabled;
+            const btn = document.getElementById('sfxToggleBtn');
+            if (sfxEnabled) {
+                btn.innerHTML = '<i class="fa-solid fa-volume-high"></i> SFX ON';
+                playSfx('coin');
+                showToast('Sonidos interactivos activados');
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i> SFX OFF';
+                showToast('Sonidos silenciados');
+            }
+        }
+
+        // ==========================================
+        // 2. LIVE NEON THEME SWITCHER
+        // ==========================================
+        function setNeonTheme(primary, secondary, el) {
+            document.documentElement.style.setProperty('--accent-primary', primary);
+            document.documentElement.style.setProperty('--accent-cyan', secondary);
+            document.querySelectorAll('.accent-dot').forEach(d => d.classList.remove('active'));
+            if (el) el.classList.add('active');
+            playSfx('coin');
+            showToast(`Tema neón actualizado: ${primary}`);
+        }
+
+        // ==========================================
+        // 3. TOAST, PRELOADER, SCROLL & 3D TILT
+        // ==========================================
+        function showToast(msg) {
+            const toast = document.getElementById('cyberToast');
+            document.getElementById('cyberToastMsg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden-loader');
+            }, 300);
+            AOS.init({ duration: 600, once: true, offset: 50 });
+            initHeroConsole();
+            init3DTiltCards();
+            initCounters();
+            updateUiSandbox();
+            calcPooGrade();
+            generateRandomPalette();
+            if (typeof window.runSqlLab === 'function') window.runSqlLab();
+        });
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        // Magnetic Cursor
+        const cursorRing = document.getElementById('cursorRing');
+        document.addEventListener('mousemove', (e) => {
+            cursorRing.style.left = e.clientX + 'px';
+            cursorRing.style.top = e.clientY + 'px';
+        });
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest('a, button, .cyber-card, input, select, textarea')) {
+                cursorRing.classList.add('hovered');
+            } else {
+                cursorRing.classList.remove('hovered');
+            }
+        });
+
+        // 3D Tilt Effect on Pillar Cards
+        function init3DTiltCards() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(700px) rotateX(${(-y * 12).toFixed(1)}deg) rotateY(${(x * 12).toFixed(1)}deg) translateY(-4px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        // Animated Counters on Scroll
+        function initCounters() {
+            const counters = document.querySelectorAll('.counter-num');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.dataset.target, 10);
+                        let current = 0;
+                        const step = Math.max(1, Math.ceil(target / 30));
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                el.textContent = target;
+                                clearInterval(timer);
+                            } else {
+                                el.textContent = current;
+                            }
+                        }, 30);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+            counters.forEach(c => observer.observe(c));
+        }
+
+        // Typewriter Effect
+        const heroPhrases = [
+            'Desarrollo Web Frontend',
+            'Diseño UI/UX & Prototipos',
+            'Lógica & POO',
+            'Bases de Datos SQL'
+        ];
+        let pIdx = 0, cIdx = 0, deleting = false;
+        function typeLoop() {
+            const target = document.getElementById('typewriterText');
+            if (!target) return;
+            const current = heroPhrases[pIdx];
+            if (!deleting) {
+                target.textContent = current.substring(0, cIdx + 1);
+                cIdx++;
+                if (cIdx === current.length) {
+                    deleting = true;
+                    setTimeout(typeLoop, 1700);
+                    return;
+                }
+            } else {
+                target.textContent = current.substring(0, cIdx - 1);
+                cIdx--;
+                if (cIdx === 0) {
+                    deleting = false;
+                    pIdx = (pIdx + 1) % heroPhrases.length;
+                }
+            }
+            setTimeout(typeLoop, deleting ? 32 : 55);
+        }
+        typeLoop();
+
+        // ==========================================
+        // 4. CONSOLA INTERACTIVA 'XIOMARA_CUYA_DEV.EXE' (3 MODOS)
+        // ==========================================
+        let consoleMode = 'game';
+        let highScore = parseInt(localStorage.getItem('xc_bug_highscore') || '0', 10);
+        document.getElementById('highScoreLabel').textContent = highScore;
+
+        // Bug Hunter Runner State
+        let runner = {
+            y: 0,
+            vy: 0,
+            grounded: true,
+            score: 0,
+            gameOver: false,
+            obstacles: [],
+            gems: [],
+            frame: 0
+        };
+
+        // Neural Network & SQL Nodes State
+        let neuralNodes = [];
+        let shockwaves = [];
+        let sqlPackets = [];
+
+        function setConsoleMode(mode) {
+            playSfx('click');
+            consoleMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.mode === mode);
+            });
+            const hint = document.getElementById('consoleHint');
+            const resetBtn = document.getElementById('resetGameBtn');
+
+            if (mode === 'game') {
+                hint.innerHTML = '<i class="fa-solid fa-gamepad me-1"></i> Clic / Espacio / ↑ para saltar bugs y atrapar gemas';
+                resetBtn.style.display = 'inline-block';
+            } else if (mode === 'neural') {
+                hint.innerHTML = '<i class="fa-solid fa-circle-nodes me-1"></i> Mueve el cursor o haz clic para lanzar ondas neón';
+                resetBtn.style.display = 'none';
+            } else {
+                hint.innerHTML = '<i class="fa-solid fa-database me-1"></i> Haz clic para enviar paquetes SQL entre tablas';
+                resetBtn.style.display = 'none';
+            }
+        }
+
+        function resetBugHunterGame() {
+            playSfx('click');
+            runner.y = 0;
+            runner.vy = 0;
+            runner.grounded = true;
+            runner.score = 0;
+            runner.gameOver = false;
+            runner.obstacles = [];
+            runner.gems = [];
+            runner.frame = 0;
+        }
+
+        function jumpRunner() {
+            if (consoleMode !== 'game') return;
+            if (runner.gameOver) {
+                resetBugHunterGame();
+                return;
+            }
+            if (runner.grounded) {
+                runner.vy = -11.5;
+                runner.grounded = false;
+                playSfx('jump');
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.code === 'Space' || e.code === 'ArrowUp') && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                if (consoleMode === 'game') {
+                    e.preventDefault();
+                    jumpRunner();
+                }
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                toggleTerminal();
+            }
+        });
+
+        function initHeroConsole() {
+            const container = document.getElementById('heroCanvasContainer');
+            const canvas = document.getElementById('heroCanvas');
+            const ctx = canvas.getContext('2d');
+            let mousePos = { x: -200, y: -200 };
+
+            function resize() {
+                canvas.width = container.clientWidth;
+                canvas.height = container.clientHeight;
+                neuralNodes = Array.from({ length: 28 }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 1.4,
+                    vy: (Math.random() - 0.5) * 1.4
+                }));
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            canvas.addEventListener('mousedown', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const cx = e.clientX - rect.left;
+                const cy = e.clientY - rect.top;
+                if (consoleMode === 'game') {
+                    jumpRunner();
+                } else if (consoleMode === 'neural') {
+                    playSfx('coin');
+                    shockwaves.push({ x: cx, y: cy, r: 8, alpha: 1 });
+                } else if (consoleMode === 'sql') {
+                    playSfx('coin');
+                    sqlPackets.push({ progress: 0, path: Math.floor(Math.random() * 3) });
+                }
+            });
+
+            canvas.addEventListener('touchstart', (e) => {
+                if (consoleMode === 'game') {
+                    e.preventDefault();
+                    jumpRunner();
+                }
+            }, { passive: false });
+
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mousePos.x = e.clientX - rect.left;
+                mousePos.y = e.clientY - rect.top;
+            });
+
+            function loop() {
+                const w = canvas.width;
+                const h = canvas.height;
+                const accentPrimary = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim() || '#00F5A0';
+                const accentCyan = getComputedStyle(document.documentElement).getPropertyValue('--accent-cyan').trim() || '#00D9F5';
+
+                ctx.clearRect(0, 0, w, h);
+
+                if (consoleMode === 'game') {
+                    const groundY = h - 42;
+
+                    // Ground line
+                    ctx.strokeStyle = accentPrimary;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(0, groundY);
+                    ctx.lineTo(w, groundY);
+                    ctx.stroke();
+
+                    // Scrolling grid floor ticks
+                    ctx.fillStyle = '#252C40';
+                    for (let gx = -(runner.frame * 5) % 30; gx < w; gx += 30) {
+                        ctx.fillRect(gx, groundY + 8, 14, 4);
+                    }
+
+                    if (!runner.gameOver) {
+                        runner.frame++;
+                        runner.vy += 0.65;
+                        runner.y += runner.vy;
+                        if (runner.y >= 0) {
+                            runner.y = 0;
+                            runner.vy = 0;
+                            runner.grounded = true;
+                        }
+
+                        if (runner.frame % 85 === 0) {
+                            runner.obstacles.push({ x: w + 20, w: 22, h: 26 });
+                        }
+                        if (runner.frame % 65 === 25) {
+                            runner.gems.push({ x: w + 20, y: groundY - 58 - Math.random() * 36 });
+                        }
+                    }
+
+                    // Player Avatar (Xiomara Cyber Bot)
+                    const px = 48;
+                    const py = groundY - 32 + runner.y;
+                    ctx.fillStyle = accentPrimary;
+                    ctx.strokeStyle = '#000000';
+                    ctx.lineWidth = 2.5;
+                    ctx.fillRect(px, py, 28, 32);
+                    ctx.strokeRect(px, py, 28, 32);
+                    // Visor
+                    ctx.fillStyle = '#090B10';
+                    ctx.fillRect(px + 14, py + 7, 11, 7);
+                    ctx.fillStyle = accentCyan;
+                    ctx.fillRect(px + 17, py + 9, 6, 3);
+
+                    // Obstacles (Red Bugs)
+                    for (let i = runner.obstacles.length - 1; i >= 0; i--) {
+                        const ob = runner.obstacles[i];
+                        if (!runner.gameOver) ob.x -= 5.2;
+                        ctx.fillStyle = '#FF2A85';
+                        ctx.strokeStyle = '#000000';
+                        ctx.fillRect(ob.x, groundY - ob.h, ob.w, ob.h);
+                        ctx.strokeRect(ob.x, groundY - ob.h, ob.w, ob.h);
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = 'bold 9px JetBrains Mono, monospace';
+                        ctx.fillText('BUG', ob.x + 2, groundY - 9);
+
+                        // Collision check
+                        if (!runner.gameOver &&
+                            px < ob.x + ob.w - 3 &&
+                            px + 25 > ob.x + 3 &&
+                            py + 30 > groundY - ob.h + 3) {
+                            runner.gameOver = true;
+                            playSfx('hit');
+                            if (runner.score > highScore) {
+                                highScore = runner.score;
+                                localStorage.setItem('xc_bug_highscore', String(highScore));
+                                document.getElementById('highScoreLabel').textContent = highScore;
+                            }
+                        }
+
+                        if (ob.x < -30) {
+                            runner.obstacles.splice(i, 1);
+                            if (!runner.gameOver) runner.score += 5;
+                        }
+                    }
+
+                    // Code Gems
+                    for (let i = runner.gems.length - 1; i >= 0; i--) {
+                        const g = runner.gems[i];
+                        if (!runner.gameOver) g.x -= 5.2;
+                        ctx.fillStyle = accentCyan;
+                        ctx.beginPath();
+                        ctx.moveTo(g.x, g.y - 9);
+                        ctx.lineTo(g.x + 9, g.y);
+                        ctx.lineTo(g.x, g.y + 9);
+                        ctx.lineTo(g.x - 9, g.y);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        if (!runner.gameOver && Math.abs((px + 14) - g.x) < 22 && Math.abs((py + 16) - g.y) < 22) {
+                            runner.score += 15;
+                            playSfx('coin');
+                            runner.gems.splice(i, 1);
+                        } else if (g.x < -20) {
+                            runner.gems.splice(i, 1);
+                        }
+                    }
+
+                    // HUD
+                    ctx.fillStyle = '#F4F6FB';
+                    ctx.font = 'bold 13px JetBrains Mono, monospace';
+                    ctx.fillText(`BUG HUNTER RUNNER // SCORE: ${runner.score}`, 14, 24);
+
+                    if (runner.gameOver) {
+                        ctx.fillStyle = 'rgba(9, 11, 16, 0.82)';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.fillStyle = '#FF2A85';
+                        ctx.font = 'bold 20px Syne, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('¡BUG DETECTADO! GAME OVER', w / 2, h / 2 - 10);
+                        ctx.fillStyle = accentPrimary;
+                        ctx.font = 'bold 12px JetBrains Mono, monospace';
+                        ctx.fillText('Haz clic o presiona ESPACIO para reintentar', w / 2, h / 2 + 18);
+                        ctx.textAlign = 'left';
+                    }
+
+                } else if (consoleMode === 'neural') {
+                    neuralNodes.forEach((n, i) => {
+                        n.x += n.vx;
+                        n.y += n.vy;
+                        if (n.x < 0 || n.x > w) n.vx *= -1;
+                        if (n.y < 0 || n.y > h) n.vy *= -1;
+
+                        const dxm = n.x - mousePos.x;
+                        const dym = n.y - mousePos.y;
+                        const distM = Math.hypot(dxm, dym);
+                        if (distM < 110 && distM > 1) {
+                            n.x += (dxm / distM) * 1.6;
+                            n.y += (dym / distM) * 1.6;
+                        }
+
+                        for (let j = i + 1; j < neuralNodes.length; j++) {
+                            const n2 = neuralNodes[j];
+                            const d = Math.hypot(n.x - n2.x, n.y - n2.y);
+                            if (d < 95) {
+                                ctx.strokeStyle = `rgba(0, 245, 160, ${(1 - d / 95) * 0.6})`;
+                                ctx.lineWidth = 1.5;
+                                ctx.beginPath();
+                                ctx.moveTo(n.x, n.y);
+                                ctx.lineTo(n2.x, n2.y);
+                                ctx.stroke();
+                            }
+                        }
+
+                        ctx.fillStyle = i % 2 === 0 ? accentPrimary : accentCyan;
+                        ctx.fillRect(n.x - 3, n.y - 3, 6, 6);
+                    });
+
+                    for (let i = shockwaves.length - 1; i >= 0; i--) {
+                        const s = shockwaves[i];
+                        s.r += 4;
+                        s.alpha -= 0.025;
+                        ctx.strokeStyle = `rgba(0, 217, 245, ${Math.max(0, s.alpha)})`;
+                        ctx.lineWidth = 2.5;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        ctx.stroke();
+                        if (s.alpha <= 0) shockwaves.splice(i, 1);
+                    }
+
+                } else if (consoleMode === 'sql') {
+                    const tables = [
+                        { x: w * 0.22, y: h * 0.28, label: 'ESTUDIANTES' },
+                        { x: w * 0.78, y: h * 0.28, label: 'PROYECTOS' },
+                        { x: w * 0.50, y: h * 0.75, label: 'FIRESTORE_DB' }
+                    ];
+
+                    // Connections
+                    ctx.strokeStyle = '#334155';
+                    ctx.lineWidth = 2.5;
+                    ctx.setLineDash([6, 4]);
+                    ctx.beginPath();
+                    ctx.moveTo(tables[0].x, tables[0].y);
+                    ctx.lineTo(tables[1].x, tables[1].y);
+                    ctx.lineTo(tables[2].x, tables[2].y);
+                    ctx.closePath();
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    if (Math.random() < 0.03) {
+                        sqlPackets.push({ progress: 0, path: Math.floor(Math.random() * 3) });
+                    }
+
+                    for (let i = sqlPackets.length - 1; i >= 0; i--) {
+                        const pkt = sqlPackets[i];
+                        pkt.progress += 0.02;
+                        const from = tables[pkt.path];
+                        const to = tables[(pkt.path + 1) % 3];
+                        const px = from.x + (to.x - from.x) * pkt.progress;
+                        const py = from.y + (to.y - from.y) * pkt.progress;
+                        ctx.fillStyle = accentPrimary;
+                        ctx.beginPath();
+                        ctx.arc(px, py, 6, 0, Math.PI * 2);
+                        ctx.fill();
+                        if (pkt.progress >= 1) sqlPackets.splice(i, 1);
+                    }
+
+                    tables.forEach((t, idx) => {
+                        ctx.fillStyle = '#121622';
+                        ctx.strokeStyle = idx === 2 ? accentPrimary : accentCyan;
+                        ctx.lineWidth = 3;
+                        ctx.fillRect(t.x - 58, t.y - 20, 116, 40);
+                        ctx.strokeRect(t.x - 58, t.y - 20, 116, 40);
+                        ctx.fillStyle = '#F4F6FB';
+                        ctx.font = 'bold 11px JetBrains Mono, monospace';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(t.label, t.x, t.y + 4);
+                    });
+                    ctx.textAlign = 'left';
+                }
+
+                requestAnimationFrame(loop);
+            }
+            requestAnimationFrame(loop);
+        }
+
+        // ==========================================
+        // 5. SANDBOX TABS (CSS, SQL REAL TABLE, POO, PALETTE)
+        // ==========================================
+        function switchSandbox(tabId, btn) {
+            playSfx('click');
+            document.querySelectorAll('.sandbox-panel').forEach(p => p.classList.add('d-none'));
+            document.getElementById('sandbox-' + tabId).classList.remove('d-none');
+            document.querySelectorAll('.sandbox-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function updateUiSandbox() {
+            const text = document.getElementById('uiBtnText').value || 'BOTÓN UI';
+            const color = document.getElementById('uiBtnColor').value;
+            const radius = document.getElementById('uiRadiusRange').value;
+            const shadow = document.getElementById('uiShadowRange').value;
+
+            document.getElementById('uiRadiusVal').textContent = radius;
+            document.getElementById('uiShadowVal').textContent = shadow;
+
+            const btn = document.getElementById('uiPreviewBtn');
+            btn.textContent = text;
+            btn.style.backgroundColor = color;
+            btn.style.color = color === '#8B5CF6' ? '#FFFFFF' : '#090B10';
+            btn.style.borderRadius = radius + 'px';
+            btn.style.boxShadow = `${shadow}px ${shadow}px 0px #00D9F5`;
+
+            document.getElementById('uiGeneratedCss').textContent =
+`.btn-xiomara-custom {
+  background-color: ${color};
+  border: 3px solid #000000;
+  border-radius: ${radius}px;
+  box-shadow: ${shadow}px ${shadow}px 0px #00D9F5;
+}`;
+        }
+
+        function copyGeneratedCss() {
+            copyTextSafe(document.getElementById('uiGeneratedCss').textContent, 'CSS copiado al portapapeles');
+        }
+
+        window.runSqlLab = function() {
+            const filter = document.getElementById('sqlFilterSelect')?.value || 'ALL';
+            const projects = window.appState?.projects || [];
+            let whereClause = '';
+            let rows = [...projects];
+
+            if (filter === 'WEB') {
+                whereClause = "\nWHERE categoria = 'Web Frontend'";
+                rows = rows.filter(p => p.category === 'Web Frontend');
+            } else if (filter === 'UI') {
+                whereClause = "\nWHERE categoria = 'UI/UX Design'";
+                rows = rows.filter(p => p.category === 'UI/UX Design');
+            } else if (filter === 'DB') {
+                whereClause = "\nWHERE categoria = 'Base de Datos & Lógica'";
+                rows = rows.filter(p => p.category === 'Base de Datos & Lógica');
+            } else if (filter === 'POPULAR') {
+                whereClause = "\nWHERE aplausos >= 20";
+                rows = rows.filter(p => (p.likes || 0) >= 20);
+            }
+
+            const queryStr = `SELECT id, titulo, categoria, 2 AS ciclo, aplausos\nFROM proyectos_xiomara${whereClause}\nORDER BY aplausos DESC;`;
+            const qBox = document.getElementById('sqlQueryText');
+            if (qBox) qBox.textContent = queryStr;
+
+            const tbody = document.getElementById('sqlResultBody');
+            if (tbody) {
+                tbody.innerHTML = rows.map((r, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td>${r.title}</td>
+                        <td>${r.category}</td>
+                        <td>2do Ciclo</td>
+                        <td>${r.likes || 0}</td>
+                    </tr>
+                `).join('');
+            }
+            const countLabel = document.getElementById('sqlRowCountLabel');
+            if (countLabel) countLabel.textContent = `> ${rows.length} fila(s) devueltas en 4ms.`;
+        };
+
+        function copySqlLabQuery() {
+            copyTextSafe(document.getElementById('sqlQueryText').textContent, 'Consulta SQL copiada');
+        }
+
+        function calcPooGrade() {
+            const ec1 = Math.min(20, Math.max(0, parseFloat(document.getElementById('notaEc1').value) || 0));
+            const ec2 = Math.min(20, Math.max(0, parseFloat(document.getElementById('notaEc2').value) || 0));
+            const ef = Math.min(20, Math.max(0, parseFloat(document.getElementById('notaEf').value) || 0));
+            const avg = (ec1 * 0.25 + ec2 * 0.35 + ef * 0.40).toFixed(2);
+
+            document.getElementById('pooAverageDisplay').textContent = `${avg} / 20`;
+            const badge = document.getElementById('pooStatusBadge');
+            const diag = document.getElementById('pooDiagOutput');
+
+            if (avg >= 13) {
+                badge.textContent = 'APROBADO';
+                badge.style.background = '#00F5A0';
+                badge.style.color = '#090B10';
+                diag.textContent = `> Diagnóstico: Promedio ${avg} — Rendimiento destacado en 2do Ciclo.`;
+            } else {
+                badge.textContent = 'EN RECUPERACIÓN';
+                badge.style.background = '#FF2A85';
+                badge.style.color = '#FFFFFF';
+                diag.textContent = `> Diagnóstico: Promedio ${avg} — Requiere reforzar evaluaciones.`;
+            }
+        }
+
+        const curatedPalettes = [
+            [
+                { hex: '#090B10', ratio: '18.4:1 AAA' },
+                { hex: '#00F5A0', ratio: '13.8:1 AAA' },
+                { hex: '#00D9F5', ratio: '11.9:1 AAA' },
+                { hex: '#8B5CF6', ratio: '5.8:1 AA' }
+            ],
+            [
+                { hex: '#0F172A', ratio: '16.5:1 AAA' },
+                { hex: '#FF2A85', ratio: '6.4:1 AA' },
+                { hex: '#38BDF8', ratio: '9.8:1 AAA' },
+                { hex: '#FACC15', ratio: '13.1:1 AAA' }
+            ],
+            [
+                { hex: '#0B132B', ratio: '17.2:1 AAA' },
+                { hex: '#6FFFE9', ratio: '14.5:1 AAA' },
+                { hex: '#5BC0BE', ratio: '8.7:1 AAA' },
+                { hex: '#F43F5E', ratio: '5.5:1 AA' }
+            ]
+        ];
+        let palCounter = 0;
+
+        function generateRandomPalette() {
+            playSfx('click');
+            const list = curatedPalettes[palCounter % curatedPalettes.length];
+            palCounter++;
+            document.getElementById('paletteSwatchesRow').innerHTML = list.map(item => `
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded-3 text-center" style="background:${item.hex}; border:3px solid #000000; box-shadow:5px 5px 0px var(--accent-cyan); cursor:pointer;" onclick="copyTextSafe('${item.hex}', 'Color ${item.hex} copiado')">
+                        <div class="py-3"></div>
+                        <div class="px-2 py-1 rounded font-mono-code fw-bold small mb-1" style="background:#090B10; color:#F4F6FB;">${item.hex}</div>
+                        <div class="px-2 py-0 rounded font-mono-code" style="background:rgba(9,11,16,0.85); color:#00F5A0; font-size:0.68rem;">Contraste ${item.ratio}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function copyTextSafe(text, toastMsg) {
+            playSfx('coin');
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(toastMsg);
+        }
+
+        // ==========================================
+        // 6. FLOATING INTERACTIVE TERMINAL ('>_ XIOMARA_SHELL')
+        // ==========================================
+        function toggleTerminal() {
+            playSfx('click');
+            const term = document.getElementById('floatingTerminal');
+            term.classList.toggle('open');
+            if (term.classList.contains('open')) {
+                document.getElementById('terminalInput').focus();
+            }
+        }
+
+        function appendTerminalLine(html) {
+            const out = document.getElementById('terminalOutput');
+            const div = document.createElement('div');
+            div.innerHTML = html;
+            out.appendChild(div);
+            out.scrollTop = out.scrollHeight;
+        }
+
+        function handleTerminalCommand(e) {
+            e.preventDefault();
+            const input = document.getElementById('terminalInput');
+            const raw = input.value.trim();
+            if (!raw) return;
+            const cmd = raw.toLowerCase();
+            input.value = '';
+
+            appendTerminalLine(`<span style="color:var(--accent-primary);">$ ${raw}</span>`);
+            playSfx('click');
+
+            switch (cmd) {
+                case 'help':
+                    appendTerminalLine(`Comandos disponibles:<br>
+                    • <span style="color:var(--accent-cyan);">whoami</span> — Perfil académico de Xiomara<br>
+                    • <span style="color:var(--accent-cyan);">skills</span> — Stack técnico de 2do ciclo<br>
+                    • <span style="color:var(--accent-cyan);">proyectos</span> — Ir al portafolio en tiempo real<br>
+                    • <span style="color:var(--accent-cyan);">juego</span> — Activar Bug Hunter Runner<br>
+                    • <span style="color:var(--accent-cyan);">matrix</span> — Lluvia de código neón en pantalla<br>
+                    • <span style="color:var(--accent-cyan);">neon</span> — Cambiar acento neón aleatorio<br>
+                    • <span style="color:var(--accent-cyan);">cv</span> — Abrir Currículum Vitae<br>
+                    • <span style="color:var(--accent-cyan);">contacto</span> — Ir al formulario de contacto<br>
+                    • <span style="color:var(--accent-cyan);">clear</span> — Limpiar terminal`);
+                    break;
+                case 'whoami':
+                    appendTerminalLine(`<strong>Xiomara Cuya</strong> — Estudiante de 2do Ciclo de Diseño y Desarrollo de Software en Lima, Perú.`);
+                    break;
+                case 'skills':
+                    appendTerminalLine(`Frontend: HTML5, CSS3, Bootstrap 5.3, JS ES6+<br>Lógica: Java POO &amp; Estructuras<br>Diseño: Figma UI/UX<br>Datos: SQL Server, MySQL, Firestore`);
+                    break;
+                case 'proyectos':
+                    document.getElementById('proyectos').scrollIntoView({ behavior: 'smooth' });
+                    appendTerminalLine(`Navegando a sección Proyectos...`);
+                    break;
+                case 'juego':
+                    setConsoleMode('game');
+                    resetBugHunterGame();
+                    document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
+                    appendTerminalLine(`Minijuego BUG HUNTER RUNNER iniciado.`);
+                    break;
+                case 'matrix':
+                    triggerMatrixRain();
+                    appendTerminalLine(`Activando lluvia de código Matrix por 5 segundos...`);
+                    break;
+                case 'neon': {
+                    const themes = [
+                        ['#00F5A0', '#00D9F5'],
+                        ['#00D9F5', '#8B5CF6'],
+                        ['#8B5CF6', '#00F5A0'],
+                        ['#FF2A85', '#00D9F5']
+                    ];
+                    const pick = themes[Math.floor(Math.random() * themes.length)];
+                    setNeonTheme(pick[0], pick[1], null);
+                    appendTerminalLine(`Acento neón cambiado a ${pick[0]}.`);
+                    break;
+                }
+                case 'cv':
+                    new bootstrap.Modal(document.getElementById('cvModal')).show();
+                    appendTerminalLine(`Abriendo Currículum Vitae...`);
+                    break;
+                case 'contacto':
+                    document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+                    appendTerminalLine(`Navegando a Contacto...`);
+                    break;
+                case 'clear':
+                    document.getElementById('terminalOutput').innerHTML = '';
+                    break;
+                default:
+                    appendTerminalLine(`<span style="color:#FF2A85;">Comando no reconocido: '${raw}'. Escribe 'help'.</span>`);
+            }
+        }
+
+        function triggerMatrixRain() {
+            playSfx('coin');
+            const canvas = document.getElementById('matrixOverlay');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.classList.add('active');
+
+            const cols = Math.floor(canvas.width / 18);
+            const drops = Array(cols).fill(1);
+            const chars = '01XIOMARACUYASQLJAVAUIUX<>';
+
+            const interval = setInterval(() => {
+                ctx.fillStyle = 'rgba(9, 11, 16, 0.14)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#00F5A0';
+                ctx.font = 'bold 15px JetBrains Mono, monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * 18, drops[i] * 18);
+                    if (drops[i] * 18 > canvas.height && Math.random() > 0.96) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }, 40);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                canvas.classList.remove('active');
+            }, 5000);
+        }
+
+        // ==========================================
+        // 7. DOWNLOAD CV .TXT
+        // ==========================================
+        function downloadCvTxt() {
+            playSfx('coin');
+            const text = `CURRICULUM VITAE — XIOMARA CUYA
+Carrera: Diseño y Desarrollo de Software (2do Ciclo)
+Ubicación: Lima, Perú
+Correo: contacto@xiomaracuya.dev
+
+PERFIL PROFESIONAL:
+Estudiante de 2do ciclo de Diseño y Desarrollo de Software en Lima, Perú, especializada en desarrollo web frontend (HTML5, CSS3, Bootstrap 5.3, JavaScript ES6+), diseño UI/UX en Figma, programación orientada a objetos en Java y bases de datos relacionales SQL.
+
+HABILIDADES TÉCNICAS:
+- Frontend: HTML5, CSS3, Bootstrap 5.3, JavaScript ES6+, Canvas 2D, Web Audio API
+- Lógica & Backend: Java POO, Estructuras de Datos, Algoritmos
+- Bases de Datos: SQL Server, MySQL, Firebase Firestore
+- Diseño: Figma, Wireframing, Sistemas de Diseño UI/UX
+
+PROYECTOS DESTACADOS:
+1. Portal Académico Interactivo 2do Ciclo
+2. Sistema CRUD & Inventario SQL
+3. Sistema UI/UX App Movilidad Lima
+4. Motor de Evaluación POO en Java`;
+
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'CV_Xiomara_Cuya_Lima.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Currículum Vitae descargado (.TXT)');
+        }
+    </script>
+</body>
+</html>
